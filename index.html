@@ -74,7 +74,6 @@
   #title {
     position: fixed; left: 0; right: 0; z-index: 5; text-align: center; pointer-events: none;
     top: calc(env(safe-area-inset-top, 0px) + 40px);
-    transition: opacity 1.6s ease;
   }
   #title h1 {
     margin: 0; font-size: clamp(30px, 8vw, 42px); font-weight: 600; letter-spacing: -.022em;
@@ -86,11 +85,6 @@
     transform: translateY(-.015em);
     filter: drop-shadow(0 2px 24px rgba(0,0,0,.65));
   }
-  #title p {
-    margin: 7px 20px 0; font-size: 15px; font-weight: 400; letter-spacing: -.01em;
-    color: rgba(235,235,245,.72); text-shadow: 0 1px 12px rgba(0,0,0,.8);
-  }
-  #title.gone { opacity: 0; }
 
   /* ---------- Liquid Glass ---------- */
   #ui {
@@ -341,7 +335,6 @@
   body.light #vignette { background: radial-gradient(ellipse at 50% 46%, transparent 58%, rgba(0,0,0,.05) 100%); }
   body.light #title h1 { color: #1c1c1e; text-shadow: none; }
   body.light #title .apple-mark { filter: none; }
-  body.light #title p { color: rgba(60,60,67,.62); text-shadow: none; }
   body.light .seg { background: rgba(120,120,128,.14); box-shadow: inset 0 1px 3px rgba(60,70,100,.14), inset 0 -1px 0 rgba(255,255,255,.8); }
   body.light .seg button.on { color: #1c1c1e; text-shadow: none; }
   body.light .chip.on { color: #1c1c1e; text-shadow: none; }
@@ -373,7 +366,6 @@
 
 <header id="title">
   <h1><svg class="apple-mark" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span>Quick Start</span></h1>
-  <p>toque e arraste · segure para juntar · ou ative a voz e fale com ela</p>
 </header>
 
 <div id="toast" class="glass" role="status"></div>
@@ -497,7 +489,6 @@
   var photoEl = document.getElementById("photo");
   var cameraEl = document.getElementById("camera");
   var nebulaEl = document.getElementById("nebula");
-  var titleEl = document.getElementById("title");
   var uiEl = document.getElementById("ui");
   var panelEl = document.getElementById("panel");
   var contextEl = document.getElementById("context");
@@ -723,7 +714,6 @@
   /* ================= interação ================= */
   var pointers = new Map();
   var ripples = [];
-  var interacted = false;
 
   stage.addEventListener("pointerdown", function (e) {
     stage.setPointerCapture(e.pointerId);
@@ -731,7 +721,6 @@
       x: e.clientX, y: e.clientY, vx: 0, vy: 0,
       startX: e.clientX, startY: e.clientY, downAt: performance.now(), moved: 0
     });
-    if (!interacted) { interacted = true; titleEl.classList.add("gone"); }
   });
   stage.addEventListener("pointermove", function (e) {
     var p = pointers.get(e.pointerId);
@@ -1445,7 +1434,6 @@
   scatterToHomes(true);
   applyModeVisuals();
   pokeUi();
-  setTimeout(function () { titleEl.classList.add("gone"); }, 5200);
   requestAnimationFrame(frame);
 })();
 </script>
