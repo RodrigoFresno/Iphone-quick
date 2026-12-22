@@ -1,1 +1,16 @@
-{"name":"Quick Particle","short_name":"Quick Particle","start_url":"./","scope":"./","display":"standalone","background_color":"#f7f5f2","theme_color":"#f7f5f2","icons":[]}
+{
+  "name": "Quick Start",
+  "short_name": "Quick Start",
+  "description": "Estúdio de partículas do Quick Start: toque, foto, câmera e voz.",
+  "lang": "pt-BR",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

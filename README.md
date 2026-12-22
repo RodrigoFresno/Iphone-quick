@@ -1,10 +1,11 @@
-# Quick Particle — versão 2
+# Quick Start
 
-Esta versão foi ajustada com base na gravação enviada: campo circular azul, fundo claro, centro translúcido, borda granular e rotação orbital contínua. O toque perturba localmente a esfera.
+Estúdio interativo que recria a nuvem de partículas azuis do Quick Start do iPhone — aquela que aparece ao passar os dados para um iPhone novo.
 
-## Publicar
-Envie `index.html`, `manifest.webmanifest` e `sw.js` para a raiz de um repositório GitHub. Ative GitHub Pages em Settings → Pages → Deploy from a branch → `main` → `/ (root)`.
+- Toque e arraste: as partículas reagem ao dedo
+- Modos: fundo original branco, fundo preto, sobre uma foto e sobre a câmera ao vivo
+- Botão de voz: a nuvem pulsa e cintila conforme você fala
+- Painel Liquid Glass com barras de partículas, tamanho, separação, órbita, giro, vida e brilho
+- Salvar o momento como imagem PNG
 
-Abra o HTTPS no navegador móvel e use Adicionar à tela inicial.
-
-Nota: é uma recriação visual por observação da gravação, não o código ou uma reprodução exata do algoritmo proprietário da Apple.
+Abra no iPhone e adicione à tela inicial para usar em tela cheia.

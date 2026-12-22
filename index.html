@@ -1,111 +1,1458 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#f7f5f2">
-<link rel="manifest" href="./manifest.webmanifest">
-<title>Quick Particle</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" type="image/png" href="icon.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#ffffff" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Quick Start" />
+<title>Quick Start</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;touch-action:none;background:#f7f5f2;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
-.ui{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:390px;margin:auto;border:1px solid rgba(35,80,150,.12);border-radius:20px;padding:13px 15px;background:rgba(255,255,255,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 35px #385b8b12;transition:.3s}
-.ui.hide{transform:translateY(130%);opacity:0;pointer-events:none}
-.top{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#344c70;font-weight:650;margin-bottom:10px}
-.row{display:flex;gap:12px;align-items:center}.row+ .row{margin-top:9px}
-label{font-size:11px;color:#526783;flex:1}input[type=color]{width:28px;height:28px;border:0;padding:0;background:none}input[type=range]{width:58%;accent-color:#3989e9}
-button{border:1px solid #dce6f1;background:#fff;color:#38577d;border-radius:12px;padding:8px 12px;font-size:11px}
-#hide{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;border-radius:50%;width:36px;height:36px;font-size:16px;background:#ffffffaa}
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: #000; color: #fff; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    overscroll-behavior: none; -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none;
+    /* material Liquid Glass (fundo escuro / foto / câmera) */
+    --glass-bg: linear-gradient(135deg, rgba(255,255,255,.20), rgba(255,255,255,.05) 42%, rgba(255,255,255,.12) 78%, rgba(255,255,255,.04));
+    --glass-tint: rgba(24,26,36,.36);
+    --glass-rim: linear-gradient(160deg, rgba(255,255,255,.85), rgba(255,255,255,.10) 34%, rgba(255,255,255,.30) 68%, rgba(255,255,255,.55));
+    --glass-border: rgba(255,255,255,.28);
+    --glass-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(255,255,255,.10),
+      inset 1px 0 0 rgba(255,255,255,.14), inset -1px 0 0 rgba(255,255,255,.08),
+      0 18px 44px rgba(0,0,0,.42), 0 4px 14px rgba(0,0,0,.30);
+    --glass-inner: rgba(255,255,255,.10);
+    --glass-inner-border: rgba(255,255,255,.20);
+    --glass-inner-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(255,255,255,.06), 0 4px 14px rgba(0,0,0,.22);
+    --pill-bg: linear-gradient(135deg, rgba(255,255,255,.46), rgba(255,255,255,.20) 45%, rgba(255,255,255,.34));
+    --pill-border: rgba(255,255,255,.55);
+    --pill-shadow: inset 0 1px 0 rgba(255,255,255,.75), inset 0 -1px 0 rgba(255,255,255,.18), 0 6px 18px rgba(0,0,0,.30);
+    --ink: #fff;
+    --ink-2: rgba(235,235,245,.68);
+    --ink-3: rgba(235,235,245,.48);
+    --track-fill: rgba(64,156,255,.92);
+    --track-rest: rgba(255,255,255,.24);
+    --thumb-bg: linear-gradient(150deg, rgba(255,255,255,.98), rgba(255,255,255,.62) 55%, rgba(220,235,255,.78));
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; min-height: 40px; }
+  button:focus-visible, input:focus-visible { outline: 2px solid #57c8ff; outline-offset: 2px; }
+
+  #stage { position: fixed; inset: 0; background: #000; touch-action: none; }
+  #photo, #camera {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; display: none; pointer-events: none;
+  }
+  #photo { filter: brightness(.68) saturate(1.05); }
+  #camera { filter: brightness(.82); }
+  #camera.mirror { transform: scaleX(-1); }
+  #nebula {
+    position: absolute; left: 50%; top: 46%; width: min(130vmin, 900px); aspect-ratio: 1;
+    transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, var(--nebula, rgba(20,90,255,.34)) 0%, rgba(10,50,200,.14) 38%, transparent 68%);
+    animation: breathe 7s ease-in-out infinite;
+    transition: opacity .8s ease;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: .9; }
+    50% { transform: translate(-50%,-50%) scale(1.09); opacity: 1; }
+  }
+  #vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 46%, transparent 52%, rgba(0,0,0,.55) 100%);
+  }
+  #canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  /* ---------- título: tela de configuração do iOS ---------- */
+  #title {
+    position: fixed; left: 0; right: 0; z-index: 5; text-align: center; pointer-events: none;
+    top: calc(env(safe-area-inset-top, 0px) + 40px);
+    transition: opacity 1.6s ease;
+  }
+  #title h1 {
+    margin: 0; font-size: clamp(30px, 8vw, 42px); font-weight: 600; letter-spacing: -.022em;
+    color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,.65);
+    display: flex; align-items: center; justify-content: center; gap: .30em;
+  }
+  #title .apple-mark {
+    flex: none; height: .92em; width: auto; display: block;
+    transform: translateY(-.015em);
+    filter: drop-shadow(0 2px 24px rgba(0,0,0,.65));
+  }
+  #title p {
+    margin: 7px 20px 0; font-size: 15px; font-weight: 400; letter-spacing: -.01em;
+    color: rgba(235,235,245,.72); text-shadow: 0 1px 12px rgba(0,0,0,.8);
+  }
+  #title.gone { opacity: 0; }
+
+  /* ---------- Liquid Glass ---------- */
+  #ui {
+    position: fixed; left: 0; right: 0; z-index: 10;
+    bottom: 0; padding: 0 12px calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 12px);
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    transition: opacity .55s ease, transform .55s ease;
+  }
+  #ui.hidden { opacity: 0; transform: translateY(14px); pointer-events: none; }
+  .glass {
+    position: relative;
+    background: var(--glass-bg), var(--glass-tint);
+    -webkit-backdrop-filter: blur(20px) saturate(190%) brightness(1.08);
+    backdrop-filter: blur(20px) saturate(190%) brightness(1.08);
+    border: 1px solid var(--glass-border); border-radius: 32px;
+    box-shadow: var(--glass-shadow);
+    color: var(--ink);
+  }
+  /* aresta especular: o fio de luz correndo pela borda do vidro */
+  .glass::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: var(--glass-rim);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
+  }
+  #panel::before { display: none; } /* painel rola: a aresta vem da borda + sombra interna */
+
+  /* brilho que atravessa o vidro ao tocar + deformação líquida */
+  button.glass, .chip, .seg button, .icon-btn, .panel-actions button, #show-ui {
+    position: relative; overflow: hidden;
+    transition: transform .45s cubic-bezier(.3,1.6,.4,1), background .3s ease, color .3s ease, box-shadow .3s ease;
+  }
+  button.glass::after, .chip::after, .icon-btn::after, .panel-actions button::after, #show-ui::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%);
+    transform: translateX(-130%); opacity: 0;
+  }
+  button.glass:active, .chip:active, .icon-btn:active, .panel-actions button:active, #show-ui:active {
+    transform: scale(.94, .90);
+    transition-duration: .12s;
+  }
+  button.glass:active::after, .chip:active::after, .icon-btn:active::after,
+  .panel-actions button:active::after, #show-ui:active::after {
+    transform: translateX(130%); opacity: 1;
+    transition: transform .55s ease, opacity .15s ease;
+  }
+  .seg button:active { transform: scale(.95); transition-duration: .12s; }
+
+  /* cápsula de vidro que desliza até a opção selecionada */
+  .glass-pill {
+    position: absolute; left: 0; top: 0; z-index: 0; border-radius: 999px; pointer-events: none;
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-border);
+    box-shadow: var(--pill-shadow);
+    -webkit-backdrop-filter: blur(8px) saturate(180%); backdrop-filter: blur(8px) saturate(180%);
+    opacity: 0;
+    transition: transform .5s cubic-bezier(.32,1.35,.38,1), width .5s cubic-bezier(.32,1.35,.38,1),
+      height .5s cubic-bezier(.32,1.35,.38,1), opacity .3s ease;
+  }
+
+  #bar {
+    display: flex; align-items: center; gap: 8px; padding: 7px;
+    width: min(560px, 100%); border-radius: 999px;
+  }
+  .seg {
+    position: relative; display: flex; flex: 1; padding: 3px; border-radius: 999px;
+    background: rgba(0,0,0,.16);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,.28), inset 0 -1px 0 rgba(255,255,255,.14);
+  }
+  .seg button {
+    position: relative; z-index: 1; flex: 1; min-height: 42px; padding: 0 6px; border-radius: 999px;
+    font-size: 15px; font-weight: 500; letter-spacing: -.01em; color: var(--ink-2);
+    white-space: nowrap; background: transparent;
+  }
+  .seg button.on { color: #fff; font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+  .icon-btn {
+    flex: none; width: 48px; height: 48px; min-height: 48px; border-radius: 50%;
+    display: grid; place-items: center; color: var(--ink);
+    background: var(--glass-bg), var(--glass-inner);
+    border: 1px solid var(--glass-inner-border);
+    box-shadow: var(--glass-inner-shadow);
+  }
+  .icon-btn.on { background: linear-gradient(135deg, rgba(120,200,255,.55), rgba(10,132,255,.45)); color: #fff; }
+  .icon-btn svg { width: 21px; height: 21px; position: relative; z-index: 1; }
+
+  #context { display: none; gap: 8px; }
+  #context.show { display: flex; }
+  #context button {
+    min-height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 500; letter-spacing: -.01em;
+  }
+
+  /* ---------- botão de voz ---------- */
+  #voice-btn {
+    display: flex; align-items: center; gap: 10px;
+    min-height: 54px; padding: 0 22px; border-radius: 999px;
+    font-size: 16px; font-weight: 600; letter-spacing: -.01em;
+  }
+  #voice-btn svg { width: 20px; height: 20px; flex: none; position: relative; z-index: 1; }
+  #voice-btn > span { position: relative; z-index: 1; }
+  #voice-btn.on {
+    background: linear-gradient(135deg, rgba(140,210,255,.75), rgba(10,132,255,.62) 55%, rgba(0,90,220,.68));
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(255,255,255,.15),
+      0 0 calc(16px + var(--v, 0) * 42px) rgba(10,132,255,.75), 0 14px 34px rgba(0,60,160,.45);
+    transform: scale(calc(1 + var(--v, 0) * .045));
+  }
+  #voice-btn.on:active { transform: scale(.94, .90); }
+  .meter { display: flex; align-items: flex-end; gap: 2.5px; height: 16px; }
+  .meter i {
+    width: 3.5px; border-radius: 2px; background: currentColor; opacity: .3;
+    height: calc(4px + var(--v, 0) * 12px * var(--k, 1));
+  }
+  #voice-btn.on .meter i { opacity: .95; }
+  .panel-note { font-size: 13px; line-height: 1.45; color: var(--ink-3); margin: 2px 0 0; }
+
+  /* ---------- painel do estúdio ---------- */
+  #panel {
+    width: min(560px, 100%); padding: 20px 20px 12px; border-radius: 36px;
+    max-height: 62dvh; overflow-y: auto; overscroll-behavior: contain;
+    display: none; scrollbar-width: none;
+  }
+  #panel::-webkit-scrollbar { display: none; }
+  #panel.open { display: block; animation: rise .45s cubic-bezier(.3,1.3,.4,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+  .group { margin-bottom: 18px; }
+  .group > span {
+    display: block; font-size: 13px; font-weight: 600; letter-spacing: .02em;
+    color: var(--ink-2); margin-bottom: 10px;
+  }
+  .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+  .swatch {
+    width: 46px; height: 46px; min-height: 46px; border-radius: 50%; padding: 0;
+    border: 1px solid rgba(255,255,255,.45); position: relative; flex: none; overflow: hidden;
+    box-shadow: inset 0 2px 5px rgba(255,255,255,.65), inset 0 -4px 8px rgba(0,0,0,.28), 0 6px 16px rgba(0,0,0,.30);
+    transition: transform .45s cubic-bezier(.3,1.6,.4,1), box-shadow .3s ease;
+  }
+  .swatch:active { transform: scale(.9); transition-duration: .12s; }
+  .swatch.on {
+    transform: scale(1.14);
+    box-shadow: inset 0 2px 5px rgba(255,255,255,.7), inset 0 -4px 8px rgba(0,0,0,.25),
+      0 0 0 2.5px rgba(255,255,255,.95), 0 8px 20px rgba(0,0,0,.35);
+  }
+  .chips { position: relative; display: flex; gap: 7px; flex-wrap: wrap; }
+  .chip {
+    position: relative; z-index: 1;
+    min-height: 42px; padding: 0 17px; border-radius: 999px; font-size: 15px; font-weight: 500; letter-spacing: -.01em;
+    background: var(--glass-bg), var(--glass-inner);
+    border: 1px solid var(--glass-inner-border);
+    box-shadow: var(--glass-inner-shadow);
+    color: var(--ink);
+  }
+  .chip.on { background: transparent; border-color: transparent; box-shadow: none; color: #fff; font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+  .slider-row { display: flex; align-items: center; gap: 12px; min-height: 42px; }
+  .slider-row label { flex: none; width: 112px; font-size: 15px; letter-spacing: -.01em; color: var(--ink); }
+  .slider-row output { flex: none; width: 46px; text-align: right; font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  input[type="range"] {
+    flex: 1; min-width: 0; -webkit-appearance: none; appearance: none; height: 42px; background: transparent; margin: 0;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 7px; border-radius: 999px;
+    background: linear-gradient(90deg, var(--track-fill) var(--fill, 50%), var(--track-rest) var(--fill, 50%));
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.30), inset 0 -1px 0 rgba(255,255,255,.18);
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 29px; height: 29px; border-radius: 50%;
+    background: var(--thumb-bg);
+    border: 1px solid rgba(255,255,255,.85);
+    margin-top: -11px;
+    box-shadow: inset 0 1.5px 2px rgba(255,255,255,.95), inset 0 -2px 4px rgba(120,150,190,.35),
+      0 3px 10px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.25);
+    transition: transform .35s cubic-bezier(.3,1.6,.4,1);
+  }
+  input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.22, 1.14); }
+  input[type="range"]::-moz-range-track {
+    height: 7px; border-radius: 999px; background: var(--track-rest);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.30);
+  }
+  input[type="range"]::-moz-range-progress { height: 7px; border-radius: 999px; background: var(--track-fill); }
+  input[type="range"]::-moz-range-thumb {
+    width: 29px; height: 29px; border-radius: 50%; background: var(--thumb-bg);
+    border: 1px solid rgba(255,255,255,.85);
+    box-shadow: inset 0 1.5px 2px rgba(255,255,255,.95), 0 3px 10px rgba(0,0,0,.35);
+  }
+  .panel-actions { display: flex; gap: 9px; padding-bottom: 9px; }
+  .panel-actions button {
+    flex: 1; min-height: 50px; border-radius: 999px; font-size: 16px; font-weight: 600; letter-spacing: -.01em;
+    background: var(--glass-bg), var(--glass-inner);
+    border: 1px solid var(--glass-inner-border);
+    box-shadow: var(--glass-inner-shadow);
+    color: var(--ink);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .panel-actions button.primary {
+    background: linear-gradient(135deg, rgba(140,210,255,.80), rgba(10,132,255,.68) 55%, rgba(0,90,220,.72));
+    border-color: rgba(255,255,255,.55); color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(255,255,255,.15), 0 10px 26px rgba(0,90,220,.40);
+  }
+  .panel-actions svg { width: 19px; height: 19px; position: relative; z-index: 1; }
+
+  #show-ui {
+    position: fixed; z-index: 11; width: 46px; height: 46px; min-height: 46px; border-radius: 50%;
+    right: calc(env(safe-area-inset-right, 0px) + 14px);
+    bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 14px);
+    display: none; place-items: center; color: var(--ink);
+    background: var(--glass-bg), var(--glass-tint);
+    -webkit-backdrop-filter: blur(20px) saturate(190%) brightness(1.08);
+    backdrop-filter: blur(20px) saturate(190%) brightness(1.08);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+  #show-ui.show { display: grid; animation: pulse 2.6s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: .6; } 50% { opacity: 1; } }
+  #show-ui svg { width: 20px; height: 20px; position: relative; z-index: 1; }
+
+  #toast {
+    position: fixed; left: 50%; z-index: 20; max-width: min(440px, calc(100vw - 32px));
+    top: calc(env(safe-area-inset-top, 0px) + 18px); transform: translate(-50%, -16px);
+    padding: 13px 20px; border-radius: 999px; font-size: 15px; line-height: 1.4; text-align: center;
+    opacity: 0; pointer-events: none; transition: opacity .4s, transform .4s;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- tema Original: vidro claro sobre o branco do Quick Start ---------- */
+  body.light {
+    --glass-bg: linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.28) 42%, rgba(255,255,255,.48) 78%, rgba(255,255,255,.24));
+    --glass-tint: rgba(255,255,255,.30);
+    --glass-rim: linear-gradient(160deg, rgba(255,255,255,.98), rgba(255,255,255,.35) 34%, rgba(190,215,255,.55) 68%, rgba(255,255,255,.85));
+    --glass-border: rgba(255,255,255,.75);
+    --glass-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(120,150,200,.18),
+      inset 1px 0 0 rgba(255,255,255,.55), inset -1px 0 0 rgba(120,150,200,.12),
+      0 18px 44px rgba(40,70,140,.18), 0 4px 14px rgba(40,70,140,.12);
+    --glass-inner: rgba(255,255,255,.38);
+    --glass-inner-border: rgba(255,255,255,.70);
+    --glass-inner-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(120,150,200,.14), 0 4px 14px rgba(40,70,140,.12);
+    --pill-bg: linear-gradient(135deg, rgba(255,255,255,.98), rgba(255,255,255,.78) 45%, rgba(235,244,255,.92));
+    --pill-border: rgba(255,255,255,.95);
+    --pill-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(120,150,200,.16), 0 5px 16px rgba(40,70,140,.20);
+    --ink: #1c1c1e;
+    --ink-2: rgba(60,60,67,.72);
+    --ink-3: rgba(60,60,67,.52);
+    --track-fill: rgba(0,122,255,.92);
+    --track-rest: rgba(120,120,128,.26);
+    --thumb-bg: linear-gradient(150deg, #fff, rgba(255,255,255,.78) 55%, rgba(225,238,255,.9));
+  }
+  body.light #stage { background: #f7f7fa; }
+  body.light #nebula { opacity: .2; }
+  body.light #vignette { background: radial-gradient(ellipse at 50% 46%, transparent 58%, rgba(0,0,0,.05) 100%); }
+  body.light #title h1 { color: #1c1c1e; text-shadow: none; }
+  body.light #title .apple-mark { filter: none; }
+  body.light #title p { color: rgba(60,60,67,.62); text-shadow: none; }
+  body.light .seg { background: rgba(120,120,128,.14); box-shadow: inset 0 1px 3px rgba(60,70,100,.14), inset 0 -1px 0 rgba(255,255,255,.8); }
+  body.light .seg button.on { color: #1c1c1e; text-shadow: none; }
+  body.light .chip.on { color: #1c1c1e; text-shadow: none; }
+  body.light .swatch { border-color: rgba(255,255,255,.9); }
+  body.light .swatch.on { box-shadow: inset 0 2px 5px rgba(255,255,255,.7), inset 0 -4px 8px rgba(0,0,0,.25), 0 0 0 2.5px rgba(28,28,30,.85), 0 8px 20px rgba(40,70,140,.25); }
+  body.light input[type="range"]::-webkit-slider-runnable-track { box-shadow: inset 0 1px 2px rgba(60,70,100,.20), inset 0 -1px 0 rgba(255,255,255,.7); }
+  body.light input[type="range"]::-webkit-slider-thumb { border-color: rgba(255,255,255,.95); box-shadow: inset 0 1.5px 2px #fff, inset 0 -2px 4px rgba(120,150,190,.28), 0 3px 10px rgba(40,70,140,.28), 0 1px 3px rgba(40,70,140,.18); }
+  body.light input[type="range"]::-moz-range-thumb { border-color: rgba(255,255,255,.95); box-shadow: inset 0 1.5px 2px #fff, 0 3px 10px rgba(40,70,140,.28); }
+  body.light .panel-actions button.primary { color: #fff; }
+  body.light #voice-btn.on { color: #fff; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #nebula { animation: none; }
+    #show-ui.show { animation: none; }
+    .glass-pill, button.glass, .chip, .seg button, .icon-btn, .panel-actions button, #show-ui, .swatch { transition: none; }
+    #panel.open { animation: none; }
+  }
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
-<button id="hide" aria-label="Controles">⌄</button>
-<div class="ui" id="ui">
- <div class="top"><span>PARTICLE FIELD</span><span>INTERACTIVE</span></div>
- <div class="row"><label for="color">Cor das partículas</label><input id="color" type="color" value="#2786ed"></div>
- <div class="row"><label for="size">Tamanho do campo</label><input id="size" type="range" min="0.65" max="1.25" step=".01" value="1"></div>
- <div class="row"><label for="motion">Velocidade orbital</label><input id="motion" type="range" min=".2" max="2" step=".05" value="1"></div>
- <div class="row"><label for="count">Densidade</label><input id="count" type="range" min=".5" max="1.8" step=".05" value="1"></div>
- <div class="row" style="justify-content:flex-end"><button id="reset">Reiniciar campo</button><button id="full">Tela cheia</button></div>
+
+<div id="stage">
+  <img id="photo" alt="" />
+  <video id="camera" autoplay playsinline muted></video>
+  <div id="nebula"></div>
+  <canvas id="canvas"></canvas>
+  <div id="vignette"></div>
 </div>
+
+<header id="title">
+  <h1><svg class="apple-mark" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span>Quick Start</span></h1>
+  <p>toque e arraste · segure para juntar · ou ative a voz e fale com ela</p>
+</header>
+
+<div id="toast" class="glass" role="status"></div>
+
+<div id="ui">
+  <section id="panel" class="glass" aria-label="Ajustes do estúdio">
+    <div class="group">
+      <span>Fundo</span>
+      <div class="chips" id="bg-themes"></div>
+    </div>
+    <div class="group">
+      <span>Cor</span>
+      <div class="swatches" id="colors"></div>
+    </div>
+    <div class="group">
+      <span>Formato da nuvem</span>
+      <div class="chips" id="shapes"></div>
+    </div>
+    <div class="group">
+      <span>Modo do dedo</span>
+      <div class="chips" id="finger-modes"></div>
+    </div>
+    <div class="group">
+      <span>Ajustes</span>
+      <div class="slider-row">
+        <label for="s-count">Partículas</label>
+        <input id="s-count" type="range" aria-label="Quantidade de partículas" min="500" max="15000" step="100" />
+        <output id="o-count"></output>
+      </div>
+      <div class="slider-row">
+        <label for="s-size">Tamanho</label>
+        <input id="s-size" type="range" aria-label="Tamanho das partículas, de minúscula a bem grande" min="0.25" max="3.2" step="0.05" />
+        <output id="o-size"></output>
+      </div>
+      <div class="slider-row">
+        <label for="s-sep">Separação</label>
+        <input id="s-sep" type="range" aria-label="Separação: o quanto os grãos se espalham" min="0.5" max="1.8" step="0.01" />
+        <output id="o-sep"></output>
+      </div>
+      <div class="slider-row">
+        <label for="s-orbit">Órbita</label>
+        <input id="s-orbit" type="range" aria-label="Órbita: de nuvem solta até círculo orbital bem definido" min="0" max="1" step="0.01" />
+        <output id="o-orbit"></output>
+      </div>
+      <div class="slider-row">
+        <label for="s-giro">Giro</label>
+        <input id="s-giro" type="range" aria-label="Velocidade do giro da órbita" min="0" max="3" step="0.05" />
+        <output id="o-giro"></output>
+      </div>
+      <div class="slider-row">
+        <label for="s-speed">Vida</label>
+        <input id="s-speed" type="range" aria-label="Vida: quanto as partículas se mexem sozinhas" min="0.1" max="2.5" step="0.05" />
+        <output id="o-speed"></output>
+      </div>
+      <div class="slider-row">
+        <label for="s-glow">Brilho</label>
+        <input id="s-glow" type="range" aria-label="Brilho" min="0" max="2" step="0.05" />
+        <output id="o-glow"></output>
+      </div>
+    </div>
+    <div class="group">
+      <span>Voz</span>
+      <div class="slider-row">
+        <label for="s-voice">Sensibilidade</label>
+        <input id="s-voice" type="range" aria-label="Sensibilidade do microfone" min="0.4" max="3" step="0.05" />
+        <output id="o-voice"></output>
+      </div>
+      <p class="panel-note">Toque em “Ativar voz” e fale perto do telefone: os graves fazem a nuvem pulsar e expandir, os agudos fazem os grãos cintilarem.</p>
+    </div>
+    <div class="panel-actions">
+      <button id="btn-reset" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg>
+        Voltar ao Quick Start
+      </button>
+    </div>
+    <div class="panel-actions">
+      <button id="btn-save" class="primary" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+        Salvar imagem
+      </button>
+      <button id="btn-full" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+        Tela cheia
+      </button>
+    </div>
+  </section>
+
+  <button id="voice-btn" class="glass" type="button" aria-pressed="false" aria-label="Ativar voz: as partículas reagem à sua fala">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg>
+    <span id="voice-label">Ativar voz</span>
+    <span class="meter" aria-hidden="true"><i style="--k:.45"></i><i style="--k:.8"></i><i style="--k:1"></i><i style="--k:.75"></i><i style="--k:.45"></i></span>
+  </button>
+
+  <div id="context"></div>
+
+  <nav id="bar" class="glass" aria-label="Modo">
+    <div class="seg" role="tablist">
+      <button type="button" data-mode="quick" class="on">Quick Start</button>
+      <button type="button" data-mode="photo">Foto</button>
+      <button type="button" data-mode="camera">Câmera</button>
+    </div>
+    <button id="btn-panel" class="icon-btn" type="button" aria-label="Abrir ajustes do estúdio" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg>
+    </button>
+  </nav>
+</div>
+
+<button id="show-ui" type="button" aria-label="Mostrar controles">
+  <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+</button>
+
+<input id="file" type="file" accept="image/*" hidden />
+
 <script>
-(()=>{
-const canvas=document.querySelector('#c'),ctx=canvas.getContext('2d',{alpha:false});
-let W,H,D,parts=[],base='#2786ed',scale=1,speed=1,density=1,touch={x:-1000,y:-1000,down:false,px:-1000,py:-1000};
-const TAU=Math.PI*2,rand=(a,b)=>a+Math.random()*(b-a);
-function rgb(hex){let n=parseInt(hex.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255]}
-function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*D;canvas.height=H*D;ctx.setTransform(D,0,0,D,0,0);seed()}
-function seed(){
- const c=Math.min(11500,Math.floor(6500*density));parts=[];
- for(let i=0;i<c;i++){
-  // Radial distribution: a soft, dense cloud with a more defined outer rim.
-  let a=rand(0,TAU),u=Math.random(),r;
-  if(u<.68)r=Math.sqrt(Math.random())*.92;
-  else r=.72+rand(0,.34);
-  parts.push({a,r,phase:rand(0,TAU),orbit:rand(.72,1.3),size:rand(.25,1.05),alpha:rand(.12,.68),z:rand(.25,1),seed:rand(0,1000),vx:0,vy:0});
- }
-}
-function pointer(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
-canvas.addEventListener('pointerdown',e=>{let p=pointer(e);touch.x=touch.px=p.x;touch.y=touch.py=p.y;touch.down=true;canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{let p=pointer(e);touch.px=touch.x;touch.py=touch.y;touch.x=p.x;touch.y=p.y});
-function release(){touch.down=false;touch.x=touch.y=-1000}
-canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);
-let last=0;
-function draw(t){
- const dt=Math.min((t-last)/16.67||1,2);last=t;
- // Warm, near-white screen matching the supplied reference recording.
- ctx.globalCompositeOperation='source-over';ctx.fillStyle='rgba(248,246,243,.28)';ctx.fillRect(0,0,W,H);
- const cx=W*.5,cy=H*.49,R=Math.min(W,H)*.245*scale;
- const col=rgb(base),rot=t*.00022*speed;
- // Very faint diffuse blue haze underneath the granular cloud.
- const haze=ctx.createRadialGradient(cx,cy,R*.18,cx,cy,R*1.18);
- haze.addColorStop(0,'rgba(90,155,235,0)');haze.addColorStop(.58,`rgba(${col[0]},${col[1]},${col[2]},.035)`);haze.addColorStop(.83,`rgba(${col[0]},${col[1]},${col[2]},.095)`);haze.addColorStop(1,'rgba(100,160,235,0)');
- ctx.fillStyle=haze;ctx.beginPath();ctx.arc(cx,cy,R*1.2,0,TAU);ctx.fill();
- ctx.globalCompositeOperation='multiply';
- for(let i=0;i<parts.length;i++){
-  const p=parts[i],a=p.a+rot*p.orbit;
-  const wobble=Math.sin(t*.0007+p.phase)*.025+Math.sin(t*.0011+p.seed)*.012;
-  let rr=p.r+wobble;
-  // Soft circular swirl with small radial eddies; no unrelated waves or trails.
-  const angle=a+Math.sin(a*5+t*.00035+p.seed)*.018;
-  let x=cx+Math.cos(angle)*R*rr*p.z,y=cy+Math.sin(angle)*R*rr*p.z*.96;
-  let dx=x-touch.x,dy=y-touch.y,dist=Math.hypot(dx,dy);
-  if(dist< R*.72){
-   const influence=(1-dist/(R*.72));
-   const tangential=(touch.down?1.2:.45)*influence;
-   const deform=(touch.down?.22:.065)*influence;
-   const tx=-dy/(dist+1),ty=dx/(dist+1);
-   x+=tx*tangential*R*.15+(x-cx)*deform;
-   y+=ty*tangential*R*.15+(y-cy)*deform;
+(function () {
+  "use strict";
+
+  var stage = document.getElementById("stage");
+  var canvas = document.getElementById("canvas");
+  var ctx = canvas.getContext("2d");
+  var photoEl = document.getElementById("photo");
+  var cameraEl = document.getElementById("camera");
+  var nebulaEl = document.getElementById("nebula");
+  var titleEl = document.getElementById("title");
+  var uiEl = document.getElementById("ui");
+  var panelEl = document.getElementById("panel");
+  var contextEl = document.getElementById("context");
+  var showUiBtn = document.getElementById("show-ui");
+  var toastEl = document.getElementById("toast");
+  var fileEl = document.getElementById("file");
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ================= estado ================= */
+  var mode = "quick";            // quick | photo | camera
+  var bgTheme = "original";      // original (branco, fiel) | preto (glow)
+  function isLight() { return mode === "quick" && bgTheme === "original"; }
+  function bgFill() { return isLight() ? "#f7f7fa" : "#000"; }
+  var shape = "nuvem";
+  var fingerMode = "atrair";     // atrair | repelir | redemoinho
+  var colorKey = "azul";
+  var settings = {
+    count: 2800,
+    speed: reduced ? 0.45 : 1,
+    size: 1,
+    glow: 1,
+    sep: 1,        // separação dos grãos (1 = padrão dos 80%)
+    orbit: 0,      // 0 = nuvem solta (padrão) .. 1 = círculo orbital definido
+    giro: 1,       // velocidade do giro
+    voiceSens: 1   // sensibilidade do microfone
+  };
+  var W = 0, H = 0, DPR = 1;
+
+  /* ================= cores ================= */
+  function hexRgb(h) {
+    return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
   }
-  // More luminous fragments gather around the perimeter, with sparse bright flecks.
-  const rim=Math.max(0,1-Math.abs(rr-.88)/.24);
-  const turbulence=.72+.28*Math.sin(t*.001+p.phase);
-  const alpha=Math.min(.78,p.alpha*(.42+rim*.95)*turbulence);
-  const radius=p.size*(.55+rim*.7)*(0.65+p.z*.5);
-  ctx.fillStyle=`rgba(${col[0]},${col[1]},${col[2]},${alpha})`;
-  ctx.beginPath();ctx.arc(x,y,radius,0,TAU);ctx.fill();
- }
- // A few tiny, fine filaments in the moving rim add the powdery, fibrous edge.
- ctx.globalCompositeOperation='source-over';
- for(let k=0;k<110;k++){
-  let a=rand(0,TAU),r=R*rand(.78,1.03),x=cx+Math.cos(a+rot)*r,y=cy+Math.sin(a+rot)*r*.96;
-  let len=rand(2,9),ang=a+Math.PI/2+rand(-.45,.45);
-  ctx.strokeStyle=`rgba(${col[0]},${col[1]},${col[2]},${rand(.025,.12)})`;ctx.lineWidth=.45;
-  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(ang)*len,y+Math.sin(ang)*len);ctx.stroke();
- }
- requestAnimationFrame(draw);
-}
-document.querySelector('#color').oninput=e=>{base=e.target.value};
-document.querySelector('#size').oninput=e=>{scale=+e.target.value};
-document.querySelector('#motion').oninput=e=>{speed=+e.target.value};
-document.querySelector('#count').oninput=e=>{density=+e.target.value;seed()};
-document.querySelector('#reset').onclick=()=>{touch.x=touch.y=-1000;seed()};
-document.querySelector('#full').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
-document.querySelector('#hide').onclick=()=>{document.querySelector('#ui').classList.toggle('hide');document.querySelector('#hide').textContent=document.querySelector('#ui').classList.contains('hide')?'⌃':'⌄'};
-addEventListener('resize',resize);resize();requestAnimationFrame(draw);
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  var PRESETS = {
+    azul:   { label: "Azul Quick Start", stops: ["#001a9e", "#003fe0", "#0072ff", "#2fb2ff", "#c9ecff"], nebula: "rgba(10,80,255,.34)" },
+    ciano:  { label: "Ciano",            stops: ["#006b8f", "#00a8cc", "#00e0ff", "#7df3ff", "#eaffff"], nebula: "rgba(0,190,230,.30)" },
+    roxo:   { label: "Roxo",             stops: ["#2c0a6e", "#5b21d6", "#8b3dff", "#c084fc", "#f3e8ff"], nebula: "rgba(120,50,255,.32)" },
+    rosa:   { label: "Rosa",             stops: ["#7a0a44", "#c2186b", "#ff3d8a", "#ff8fbf", "#ffe4f0"], nebula: "rgba(255,45,130,.28)" },
+    dourado:{ label: "Dourado",          stops: ["#6e4400", "#b97a00", "#ffb800", "#ffd968", "#fff6d8"], nebula: "rgba(255,175,0,.26)" },
+    arco:   { label: "Arco-íris suave",  stops: null, nebula: "rgba(120,90,255,.26)" }
+  };
+  function colorAt(preset, t) {
+    if (!preset.stops) {
+      // arco-íris suave via HSL -> RGB
+      var h = t * 360, s = 0.85, l = 0.62;
+      var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2;
+      var r, g, b;
+      if (h < 60) { r = c; g = x; b = 0; } else if (h < 120) { r = x; g = c; b = 0; }
+      else if (h < 180) { r = 0; g = c; b = x; } else if (h < 240) { r = 0; g = x; b = c; }
+      else if (h < 300) { r = x; g = 0; b = c; } else { r = c; g = 0; b = x; }
+      return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+    }
+    var stops = preset.stops.map(hexRgb);
+    var pos = Math.max(0, Math.min(0.9999, t)) * (stops.length - 1);
+    var i = Math.floor(pos), f = pos - i;
+    var a = stops[i], b = stops[i + 1];
+    return [
+      Math.round(a[0] + (b[0] - a[0]) * f),
+      Math.round(a[1] + (b[1] - a[1]) * f),
+      Math.round(a[2] + (b[2] - a[2]) * f)
+    ];
+  }
+
+  /* Sprites pré-renderizados (glow sem shadowBlur = rápido no iPhone) */
+  var SPRITES = 24, sprites = [];
+  function buildSprites() {
+    sprites = [];
+    var preset = PRESETS[colorKey];
+    var light = isLight();
+    for (var i = 0; i < SPRITES; i++) {
+      var t = i / (SPRITES - 1);
+      // no branco: do azul profundo (centro/frente) ao azul-claro vivo (borda/fundo),
+      // sem cair no pastel lavado — a faixa clara só aparece em poucos grãos
+      var rgb = colorAt(preset, light ? 0.03 + t * 0.79 : t);
+      var core = light ? rgb : rgb.map(function (v) { return Math.round(v + (255 - v) * 0.82); });
+      var c = document.createElement("canvas");
+      c.width = c.height = 64;
+      var g = c.getContext("2d");
+      var grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      if (light) {
+        // grão fino e definido, borda só levemente macia (nada de bolinha difusa)
+        grad.addColorStop(0, "rgba(" + core.join(",") + ",1)");
+        grad.addColorStop(0.62, "rgba(" + rgb.join(",") + ",0.96)");
+        grad.addColorStop(0.86, "rgba(" + rgb.join(",") + ",0.42)");
+        grad.addColorStop(1, "rgba(" + rgb.join(",") + ",0)");
+      } else {
+        grad.addColorStop(0, "rgba(" + core.join(",") + ",1)");
+        grad.addColorStop(0.16, "rgba(" + rgb.join(",") + ",0.95)");
+        grad.addColorStop(0.42, "rgba(" + rgb.join(",") + ",0.24)");
+        grad.addColorStop(1, "rgba(" + rgb.join(",") + ",0)");
+      }
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 64, 64);
+      sprites.push(c);
+    }
+    nebulaEl.style.setProperty("--nebula", preset.nebula);
+  }
+
+  /* ================= partículas ================= */
+  var MAX = 15000;
+  var particles = [];
+  function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; } // -1..1, sino
+
+  // direção uniforme na esfera (para a nuvem 3D de verdade)
+  function sphereDir() {
+    var u = Math.random() * 2 - 1;
+    var a = Math.random() * Math.PI * 2;
+    var s = Math.sqrt(Math.max(0, 1 - u * u));
+    return [s * Math.cos(a), u, s * Math.sin(a)];
+  }
+
+  function assignHome(p) {
+    var a, r, t, d;
+    p.shapeZ = 1;
+    p.hz = 0;
+    p.hr = 0.5;
+    if (shape === "nuvem") {
+      // esfera CHEIA de poeira: núcleo denso + halo difuso, centro sempre povoado
+      d = sphereDir();
+      if (Math.random() < 0.72) {
+        r = 0.348 * Math.pow(Math.random(), 0.56); // concentra no miolo, sem esvaziar a borda
+      } else {
+        r = 0.348 * (0.64 + Math.random() * 0.54); // halo que se desfaz para fora
+      }
+      p.hx = d[0] * r;
+      p.hy = d[1] * r * 0.96;
+      p.hz = d[2] * r;
+      p.hr = r / 0.348;
+    } else if (shape === "esfera") {
+      d = sphereDir();
+      r = 0.4 * (0.55 + 0.45 * Math.pow(Math.random(), 0.5));
+      p.hx = d[0] * r;
+      p.hy = d[1] * r;
+      p.hz = d[2] * r;
+      p.hr = r / 0.4;
+    } else if (shape === "anel") {
+      a = Math.random() * Math.PI * 2;
+      r = 0.345 + gauss() * 0.045;
+      p.hx = Math.cos(a) * r;
+      p.hy = Math.sin(a) * r * 0.84;
+      p.hz = gauss() * 0.035;
+      p.hr = 1;
+    } else if (shape === "espiral") {
+      t = Math.pow(Math.random(), 0.75);
+      var arm = Math.random() < 0.5 ? 0 : Math.PI;
+      a = arm + t * 4.4 + gauss() * 0.28 * (1 - t * 0.55);
+      r = 0.03 + t * 0.42;
+      p.hx = Math.cos(a) * r;
+      p.hy = Math.sin(a) * r * 0.92;
+      p.hz = gauss() * 0.05;
+      p.hr = t;
+    } else { // chuva
+      p.hx = (Math.random() - 0.5) * 1.06;
+      p.hy = (Math.random() - 0.5) * 1.06;
+      p.hr = 0.5;
+    }
+    // destino orbital: mesma direção, raio de círculo (com variação própria)
+    var len3 = Math.sqrt(p.hx * p.hx + p.hy * p.hy + p.hz * p.hz);
+    var shellR = 0.332 + p.shellVar * 0.048;
+    if (len3 > 0.001) {
+      p.shx = p.hx / len3 * shellR;
+      p.shy = p.hy / len3 * shellR;
+      p.shz = p.hz / len3 * shellR;
+    } else {
+      p.shx = shellR; p.shy = 0; p.shz = 0;
+    }
+  }
+
+  function initParticles() {
+    particles = [];
+    for (var i = 0; i < MAX; i++) {
+      var depth = 0.25 + Math.pow(Math.random(), 1.4) * 0.75; // poucas grandes/perto, muitas pequenas
+      var p = {
+        x: 0, y: 0, vx: 0, vy: 0, hx: 0, hy: 0, hz: 0, hr: 0.5, shapeZ: 1,
+        shx: 0, shy: 0, shz: 0, shellVar: Math.random(),
+        front: 0.5, persp: 1,
+        depth: depth,
+        // grão fino: a nuvem é poeira viva, não bolinhas
+        size: (0.78 + Math.pow(depth, 2.2) * 2.7) * (0.62 + Math.random() * 0.68),
+        colorT: Math.pow(Math.random(), 0.85),
+        sparkle: Math.random() < 0.055, // poucos grãos que cintilam forte
+        phase1: Math.random() * Math.PI * 2,
+        phase2: Math.random() * Math.PI * 2,
+        freq1: 0.35 + Math.random() * 0.95,
+        freq2: 0.28 + Math.random() * 0.8,
+        wander: 3 + Math.random() * 8.5,
+        microR: 1 + Math.random() * 3.8,        // órbita própria pequenininha
+        microF: 0.9 + Math.random() * 2.4,
+        twinkle: 0.8 + Math.random() * 2.6,
+        orbitR: 34 + depth * 78 + Math.random() * 26,
+        born: Math.random() * 0.9,   // nascimento suave escalonado
+        life: 0
+      };
+      assignHome(p);
+      particles.push(p);
+    }
+  }
+
+  function scatterToHomes(instant) {
+    var cx = W / 2, cy = H * 0.46, s = Math.min(W, H);
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      if (instant) {
+        p.x = cx + p.hx * s + gauss() * 14;
+        p.y = cy + p.hy * s + gauss() * 14;
+      }
+    }
+  }
+
+  /* ================= tamanho ================= */
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.fillStyle = bgFill();
+    ctx.fillRect(0, 0, W, H);
+  }
+  window.addEventListener("resize", resize);
+  window.addEventListener("orientationchange", function () { setTimeout(resize, 120); });
+
+  /* ================= interação ================= */
+  var pointers = new Map();
+  var ripples = [];
+  var interacted = false;
+
+  stage.addEventListener("pointerdown", function (e) {
+    stage.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, {
+      x: e.clientX, y: e.clientY, vx: 0, vy: 0,
+      startX: e.clientX, startY: e.clientY, downAt: performance.now(), moved: 0
+    });
+    if (!interacted) { interacted = true; titleEl.classList.add("gone"); }
+  });
+  stage.addEventListener("pointermove", function (e) {
+    var p = pointers.get(e.pointerId);
+    if (!p) return;
+    var dx = e.clientX - p.x, dy = e.clientY - p.y;
+    p.vx = p.vx * 0.55 + dx * 0.45;
+    p.vy = p.vy * 0.55 + dy * 0.45;
+    p.moved += Math.abs(dx) + Math.abs(dy);
+    p.x = e.clientX; p.y = e.clientY;
+  });
+  function endPointer(e) {
+    var p = pointers.get(e.pointerId);
+    if (!p) return;
+    var dt = performance.now() - p.downAt;
+    if (dt < 280 && p.moved < 14) {
+      ripples.push({ x: p.x, y: p.y, t0: performance.now() });
+    }
+    pointers.delete(e.pointerId);
+  }
+  stage.addEventListener("pointerup", endPointer);
+  stage.addEventListener("pointercancel", function (e) { pointers.delete(e.pointerId); });
+  stage.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
+  /* ================= voz ================= */
+  var voiceBtn = document.getElementById("voice-btn");
+  var voiceLabel = document.getElementById("voice-label");
+  var voice = { active: false, pending: false, level: 0, bass: 0, high: 0 };
+  var audioCtx = null, analyser = null, micStream = null, micSource = null;
+  var freqData = null, timeData = null;
+
+  function smoothVoice(cur, raw, dt) {
+    var rate = raw > cur ? 16 : 5.5; // sobe rápido, desce macio
+    return cur + (raw - cur) * (1 - Math.exp(-rate * dt));
+  }
+  function updateVoice(dt) {
+    var rawLevel = 0, rawBass = 0, rawHigh = 0;
+    if (analyser) {
+      analyser.getFloatTimeDomainData(timeData);
+      var sum = 0;
+      for (var i = 0; i < timeData.length; i++) sum += timeData[i] * timeData[i];
+      var rms = Math.sqrt(sum / timeData.length);
+      rawLevel = Math.min(1, Math.pow(Math.max(0, rms - 0.008) * settings.voiceSens * 5.2, 0.8));
+      analyser.getByteFrequencyData(freqData);
+      var binHz = audioCtx.sampleRate / analyser.fftSize;
+      var bassSum = 0, bassN = 0, highSum = 0, highN = 0;
+      for (var b = 1; b < freqData.length; b++) {
+        var hz = b * binHz;
+        if (hz >= 60 && hz < 300) { bassSum += freqData[b]; bassN++; }
+        else if (hz >= 2500 && hz < 9000) { highSum += freqData[b]; highN++; }
+      }
+      var bassAvg = bassN ? bassSum / bassN / 255 : 0;
+      var highAvg = highN ? highSum / highN / 255 : 0;
+      rawBass = Math.min(1, Math.max(0, bassAvg - 0.05) * settings.voiceSens * 2.8);
+      rawHigh = Math.min(1, Math.max(0, highAvg - 0.02) * settings.voiceSens * 5.5);
+    }
+    voice.level = smoothVoice(voice.level, rawLevel, dt);
+    voice.bass = smoothVoice(voice.bass, rawBass, dt);
+    voice.high = smoothVoice(voice.high, rawHigh, dt);
+    if (voice.active || voice.level > 0.01) {
+      voiceBtn.style.setProperty("--v", voice.level.toFixed(3));
+    }
+  }
+
+  function setVoiceUi(on) {
+    voice.active = on;
+    voiceBtn.classList.toggle("on", on);
+    voiceBtn.setAttribute("aria-pressed", String(on));
+    voiceLabel.textContent = on ? "Ouvindo você" : "Ativar voz";
+    if (!on) voiceBtn.style.setProperty("--v", "0");
+  }
+  function stopVoice() {
+    if (micStream) micStream.getTracks().forEach(function (tr) { tr.stop(); });
+    micStream = null;
+    if (micSource) { try { micSource.disconnect(); } catch (e) {} micSource = null; }
+    analyser = null;
+    if (audioCtx) { audioCtx.close().catch(function () {}); audioCtx = null; }
+    setVoiceUi(false);
+    pokeUi();
+  }
+  function startVoice() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      toast("Este navegador não deixa abrir o microfone aqui. A nuvem continua reagindo ao dedo.");
+      return;
+    }
+    voice.pending = true;
+    voiceLabel.textContent = "Pedindo permissão…";
+    navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+      video: false
+    }).then(function (stream) {
+      voice.pending = false;
+      micStream = stream;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      micSource = audioCtx.createMediaStreamSource(stream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 2048;
+      analyser.smoothingTimeConstant = 0.72;
+      micSource.connect(analyser); // só analisa — nada volta pros alto-falantes
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+      timeData = new Float32Array(analyser.fftSize);
+      setVoiceUi(true);
+      pokeUi();
+      toast("Voz ligada. Fala com ela — a nuvem responde.");
+    }).catch(function (err) {
+      voice.pending = false;
+      setVoiceUi(false);
+      if (err && (err.name === "NotAllowedError" || err.name === "SecurityError")) {
+        toast("Sem acesso ao microfone — talvez a permissão tenha sido negada. Sem problema: a nuvem volta ao normal.");
+      } else {
+        toast("Não consegui abrir o microfone agora. A nuvem continua reagindo ao dedo.");
+      }
+    });
+  }
+  voiceBtn.addEventListener("click", function () {
+    if (voice.pending) return;
+    if (voice.active) { stopVoice(); toast("Voz desligada."); }
+    else startVoice();
+  });
+
+  /* ================= simulação ================= */
+  var startTime = performance.now();
+  var lastTime = startTime;
+  var rotPhase = 0, shapePhase = 0; // giro integrado: mexer no slider não dá salto
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    var dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+    if (dt <= 0) return;
+    var t = (now - startTime) / 1000;
+    updateVoice(dt);
+    var energy = settings.speed * (1 + voice.level * 0.9);
+    var simT = t * (0.55 + energy * 0.45);
+
+    var cx = W / 2, cy = H * 0.46;
+    var base = Math.min(W, H);
+    var is3d = shape === "nuvem" || shape === "esfera";
+    // esfera girando em 3D: rotação no eixo Y + inclinação que balança devagar
+    rotPhase += dt * (0.55 + settings.speed * 0.45) * 0.21 * settings.giro * (1 + voice.bass * 0.7);
+    shapePhase += dt * (0.55 + settings.speed * 0.45) * (shape === "espiral" ? 0.09 : 0.05) * settings.giro * (1 + voice.bass * 0.7);
+    var rotY = rotPhase;
+    var tilt = 0.3 + Math.sin(simT * 0.11) * 0.16;
+    var cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+    var cosT = Math.cos(tilt), sinT = Math.sin(tilt);
+    var rot = shape === "chuva" ? 0 : shapePhase;
+    var breathe = (1 + Math.sin(simT * 0.6) * 0.042 + Math.sin(simT * 0.23 + 1.7) * 0.02)
+      * (1 + voice.bass * 0.16 + voice.level * 0.09); // a voz faz a nuvem pulsar
+    var cosR = Math.cos(rot), sinR = Math.sin(rot);
+    var scale = Math.min(base, 620) * breathe * settings.sep; // no desktop não invade o título
+    var orbitAmt = settings.orbit;
+
+    var light = isLight();
+    // fundo: branco sólido no Original, rastro suave no preto, transparente sobre foto/câmera
+    if (mode === "quick") {
+      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = light ? "#f7f7fa" : "rgba(0,0,0,0.34)";
+      ctx.fillRect(0, 0, W, H);
+    } else {
+      ctx.clearRect(0, 0, W, H);
+    }
+    ctx.globalCompositeOperation = light ? "source-over" : "lighter";
+
+    var count = settings.count;
+    var grainScale = Math.max(0.9, Math.min(1.35, base / 430)); // grão proporcional à tela
+    var sizeMul = settings.size * (0.72 + settings.glow * 0.42) * (light ? 0.6 : 1) * grainScale
+      * (1 + voice.high * 0.35 + voice.level * 0.15);
+    var alphaMul = (0.45 + settings.glow * 0.55) * (1 + voice.level * 0.5);
+    var springK = (3.1 + energy * 1.5) * (1 + orbitAmt * 0.9);
+    var damp = Math.exp(-(2.15 + energy * 0.4) * dt);
+    var influenceR = Math.max(150, base * 0.34);
+
+    // ondulações de tap ativas
+    ripples = ripples.filter(function (r) { return now - r.t0 < 1400; });
+
+    for (var i = 0; i < count; i++) {
+      var p = particles[i];
+
+      // nascimento / vida
+      if (p.life < 1) p.life = Math.min(1, p.life + dt / (0.7 + p.born));
+
+      // alvo: casa transformada + devaneio próprio
+      var tx, ty;
+      if (is3d) {
+        // órbita: mistura a casa solta com a casca circular conforme o slider
+        var bhx = p.hx + (p.shx - p.hx) * orbitAmt;
+        var bhy = p.hy + (p.shy - p.hy) * orbitAmt;
+        var bhz = p.hz + (p.shz - p.hz) * orbitAmt;
+        // gira a esfera: frente maior/nítida/azul profunda, fundo menor/mais claro
+        var x1 = bhx * cosY + bhz * sinY;
+        var z1 = -bhx * sinY + bhz * cosY;
+        var y1 = bhy * cosT - z1 * sinT;
+        var z2 = bhy * sinT + z1 * cosT;
+        p.persp = 1 / (1 - z2 * 0.38);
+        p.front = Math.max(0, Math.min(1, 0.5 + z2 / 0.72));
+        // deformação orgânica: nunca um círculo perfeito parado
+        var ang = Math.atan2(y1, x1);
+        var deformAmp = 1 - orbitAmt * 0.72; // órbita alta = círculo limpo
+        var deform = 1 + deformAmp * (
+            0.058 * Math.sin(3 * ang + simT * 0.5 + p.hr * 2.2)
+          + 0.038 * Math.sin(5 * ang - simT * 0.37 + p.hr * 3.1)
+          + 0.02 * Math.sin(simT * 0.8 + p.phase1) * p.hr);
+        tx = cx + x1 * scale * p.persp * deform;
+        ty = cy + y1 * scale * p.persp * deform;
+      } else if (shape === "chuva") {
+        p.front = 0.5; p.persp = 1;
+        var chx = p.hx + (p.shx - p.hx) * orbitAmt;
+        var chy = p.hy + (p.shy - p.hy) * orbitAmt;
+        tx = cx + chx * W * settings.sep;
+        ty = H / 2 + chy * H * settings.sep;
+      } else {
+        p.front = 0.5; p.persp = 1;
+        var ohx = p.hx + (p.shx - p.hx) * orbitAmt;
+        var ohy = p.hy + (p.shy - p.hy) * orbitAmt;
+        tx = cx + (ohx * cosR - ohy * sinR) * scale;
+        ty = cy + (ohx * sinR + ohy * cosR) * scale;
+      }
+      var wAmp = p.wander * (0.55 + energy * 0.6) * (shape === "chuva" ? 1.6 : 1)
+        * (1 - orbitAmt * 0.55) * (1 + voice.level * 0.8);
+      tx += (Math.sin(simT * p.freq1 + p.phase1) + Math.sin(simT * p.freq2 * 1.7 + p.phase2) * 0.6) * wAmp;
+      ty += (Math.cos(simT * p.freq2 + p.phase2) + Math.cos(simT * p.freq1 * 1.4 + p.phase1) * 0.6) * wAmp;
+      // micro-órbita própria: cada grão tem vida, mesmo parado no lugar
+      var microAmp = p.microR * energy * (1 - orbitAmt * 0.35) * (1 + voice.high * 1.7);
+      tx += Math.cos(simT * p.microF + p.phase2) * microAmp;
+      ty += Math.sin(simT * p.microF * 1.13 + p.phase1) * microAmp;
+      // agudos da voz: tremulação quântica nos grãos
+      if (voice.high > 0.02) {
+        tx += Math.sin(now * 0.045 + p.phase1 * 7) * voice.high * 3.4;
+        ty += Math.cos(now * 0.052 + p.phase2 * 7) * voice.high * 3.4;
+      }
+
+      // mola suave em direção ao alvo (nunca teleporte)
+      p.vx += (tx - p.x) * springK * dt;
+      p.vy += (ty - p.y) * springK * dt;
+
+      // corrente interna: vórtice lento + turbulência
+      var dxC = p.x - cx, dyC = p.y - cy;
+      var dC = Math.sqrt(dxC * dxC + dyC * dyC) + 0.001;
+      if (shape !== "chuva") {
+        // corrente interna em vórtice, mais forte no miolo
+        var swirl = 10 * energy * settings.giro * Math.exp(-dC / (base * 0.5));
+        p.vx += (-dyC / dC) * swirl * dt;
+        p.vy += (dxC / dC) * swirl * dt;
+      }
+      if (voice.level > 0.02 && shape !== "chuva") {
+        // falar alto empurra os grãos pra fora, como uma explosão suave
+        var vpush = voice.level * 60 * Math.exp(-dC / (base * 0.55));
+        p.vx += (dxC / dC) * vpush * dt;
+        p.vy += (dyC / dC) * vpush * dt;
+      }
+      p.vx += Math.sin(p.y * 0.012 + simT * 0.8 + p.phase1) * 4.6 * energy * dt;
+      p.vy += Math.cos(p.x * 0.012 - simT * 0.7 + p.phase2) * 4.6 * energy * dt;
+
+      // dedo(s)
+      pointers.forEach(function (ptr) {
+        var dx = ptr.x - p.x, dy = ptr.y - p.y;
+        var d = Math.sqrt(dx * dx + dy * dy) + 0.001;
+        if (d > influenceR) return;
+        var fall = 1 - d / influenceR;
+        fall = fall * fall * (3 - 2 * fall); // smoothstep
+        var ux = dx / d, uy = dy / d;
+        var ptrSpeed = Math.sqrt(ptr.vx * ptr.vx + ptr.vy * ptr.vy);
+        if (fingerMode === "atrair") {
+          // puxa para uma órbita ao redor do dedo (segurar = densifica em volta)
+          var radial = (d - p.orbitR) * 2.6 * fall;
+          p.vx += ux * radial * dt;
+          p.vy += uy * radial * dt;
+          var orbit = (ptrSpeed < 2.2 ? 95 : 34) * fall;
+          p.vx += -uy * orbit * dt;
+          p.vy += ux * orbit * dt;
+          // corrente do arrasto: a nuvem segue a mão
+          p.vx += ptr.vx * 2.1 * fall;
+          p.vy += ptr.vy * 2.1 * fall;
+        } else if (fingerMode === "repelir") {
+          var push = 620 * fall * (0.35 + 0.65 * (1 - d / influenceR));
+          p.vx -= ux * push * dt;
+          p.vy -= uy * push * dt;
+          p.vx += ptr.vx * 0.7 * fall;
+          p.vy += ptr.vy * 0.7 * fall;
+        } else { // redemoinho
+          var tang = 340 * fall;
+          p.vx += -uy * tang * dt + ux * (d - p.orbitR * 1.15) * 1.7 * fall * dt;
+          p.vy += ux * tang * dt + uy * (d - p.orbitR * 1.15) * 1.7 * fall * dt;
+          p.vx += ptr.vx * 1.1 * fall;
+          p.vy += ptr.vy * 1.1 * fall;
+        }
+      });
+
+      // ondulação do tap
+      for (var rIdx = 0; rIdx < ripples.length; rIdx++) {
+        var rp = ripples[rIdx];
+        var age = (now - rp.t0) / 1000;
+        var waveR = age * base * 0.85;
+        var rdx = p.x - rp.x, rdy = p.y - rp.y;
+        var rd = Math.sqrt(rdx * rdx + rdy * rdy) + 0.001;
+        var band = Math.abs(rd - waveR);
+        if (band < 90) {
+          var strength = (1 - band / 90) * Math.exp(-age * 2.4) * 340;
+          p.vx += (rdx / rd) * strength * dt;
+          p.vy += (rdy / rd) * strength * dt;
+        }
+      }
+
+      p.vx *= damp; p.vy *= damp;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+
+      // desenho: cintilação viva; frente/centro azul profundo, fundo/borda mais claro
+      var twRaw = Math.sin(simT * p.twinkle * 2.1 * (1 + voice.high * 1.6) + p.phase1 * 3);
+      var tw = p.sparkle
+        ? 0.35 + 0.65 * Math.pow(0.5 + 0.5 * twRaw, 2.2)   // pisca forte, tipo faísca
+        : 0.62 + 0.38 * twRaw;
+      var alpha = light
+        ? Math.min(1, (0.34 + p.front * 0.6) * (0.68 + tw * 0.42) * (0.6 + settings.glow * 0.4) * (1 + voice.level * 0.35)) * p.life
+        : Math.min(1, (0.14 + p.front * 0.62 + p.depth * 0.24) * tw * alphaMul) * p.life;
+      if (alpha <= 0.004) continue;
+      var s = p.size * sizeMul * p.persp * (0.7 + p.front * 0.48) * (0.86 + tw * 0.26);
+      // cor pela posição na esfera: miolo/frente profundo, borda/fundo claro vivo
+      var effT = p.colorT * 0.6 + (1 - p.front) * 0.24 + Math.min(1.15, p.hr) * 0.15;
+      if (p.sparkle) effT += tw * 0.22; // no pico da cintilação, quase branco-azulado
+      effT = Math.max(0, Math.min(0.999, effT));
+      var spr = sprites[Math.floor(effT * SPRITES)];
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(spr, p.x - s, p.y - s, s * 2, s * 2);
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+  }
+
+  /* ================= modos: foto / câmera ================= */
+  var photoUrl = null;
+  var cameraStream = null;
+  var facing = "environment";
+
+  function setModeButtons() {
+    document.querySelectorAll("#bar .seg button").forEach(function (b) {
+      b.classList.toggle("on", b.dataset.mode === mode);
+    });
+  }
+  function updateContext() {
+    contextEl.innerHTML = "";
+    contextEl.classList.remove("show");
+    if (mode === "photo") {
+      contextEl.classList.add("show");
+      contextEl.appendChild(contextButton("Trocar foto", function () { fileEl.click(); }));
+      contextEl.appendChild(contextButton("Remover", function () {
+        if (photoUrl) URL.revokeObjectURL(photoUrl);
+        photoUrl = null; photoEl.removeAttribute("src");
+        setMode("quick");
+      }));
+    } else if (mode === "camera") {
+      contextEl.classList.add("show");
+      contextEl.appendChild(contextButton("Virar câmera", function () {
+        facing = facing === "environment" ? "user" : "environment";
+        startCamera();
+      }));
+    }
+  }
+  function contextButton(label, fn) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "glass"; b.textContent = label;
+    b.addEventListener("click", fn);
+    return b;
+  }
+
+  function applyModeVisuals() {
+    photoEl.style.display = mode === "photo" ? "block" : "none";
+    cameraEl.style.display = mode === "camera" ? "block" : "none";
+    document.body.classList.toggle("light", isLight());
+    buildSprites();
+    nebulaEl.style.opacity = mode === "quick" ? "" : "0.35";
+    if (mode === "quick") { ctx.fillStyle = bgFill(); ctx.fillRect(0, 0, W, H); }
+    setModeButtons();
+    updateContext();
+    requestAnimationFrame(updatePills);
+  }
+
+  function stopCamera() {
+    if (cameraStream) {
+      cameraStream.getTracks().forEach(function (tr) { tr.stop(); });
+      cameraStream = null;
+    }
+    cameraEl.srcObject = null;
+  }
+
+  function startCamera() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      toast("Este navegador não deixa abrir a câmera aqui. A nuvem continua no modo Quick Start.");
+      mode = "quick"; applyModeVisuals();
+      return;
+    }
+    stopCamera();
+    navigator.mediaDevices.getUserMedia({
+      video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1080 } },
+      audio: false
+    }).then(function (stream) {
+      cameraStream = stream;
+      cameraEl.srcObject = stream;
+      cameraEl.classList.toggle("mirror", facing === "user");
+      mode = "camera";
+      applyModeVisuals();
+    }).catch(function () {
+      toast("Sem acesso à câmera — talvez a permissão tenha sido negada. Sem problema: a nuvem volta pro Quick Start.");
+      mode = "quick";
+      applyModeVisuals();
+    });
+  }
+
+  function setMode(next) {
+    if (next === "photo" && !photoUrl) { fileEl.click(); return; }
+    if (next !== "camera") stopCamera();
+    if (next === "camera") { startCamera(); return; }
+    mode = next;
+    applyModeVisuals();
+  }
+
+  document.querySelectorAll("#bar .seg button").forEach(function (b) {
+    b.addEventListener("click", function () { setMode(b.dataset.mode); pokeUi(); });
+  });
+
+  fileEl.addEventListener("change", function () {
+    var file = fileEl.files && fileEl.files[0];
+    fileEl.value = "";
+    if (!file) return;
+    if (photoUrl) URL.revokeObjectURL(photoUrl);
+    photoUrl = URL.createObjectURL(file);
+    photoEl.src = photoUrl;
+    stopCamera();
+    mode = "photo";
+    applyModeVisuals();
+    toast("Foto colocada. Agora arraste o dedo por cima dela.");
+  });
+
+  /* ================= painel do estúdio ================= */
+  var colorsEl = document.getElementById("colors");
+  Object.keys(PRESETS).forEach(function (key) {
+    var preset = PRESETS[key];
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "swatch" + (key === colorKey ? " on" : "");
+    b.dataset.key = key;
+    b.setAttribute("aria-label", preset.label);
+    b.title = preset.label;
+    if (preset.stops) {
+      b.style.background = "radial-gradient(circle at 35% 35%, " + preset.stops[4] + ", " + preset.stops[2] + " 45%, " + preset.stops[0] + " 100%)";
+    } else {
+      b.style.background = "conic-gradient(#ff5f6d,#ffc371,#7dff8a,#4fc3ff,#b18cff,#ff5f6d)";
+    }
+    b.addEventListener("click", function () {
+      colorKey = key;
+      colorsEl.querySelectorAll(".swatch").forEach(function (s) { s.classList.remove("on"); });
+      b.classList.add("on");
+      buildSprites();
+      if (mode === "quick") { ctx.fillStyle = bgFill(); ctx.fillRect(0, 0, W, H); }
+    });
+    colorsEl.appendChild(b);
+  });
+
+  function buildChips(el, options, get, set) {
+    options.forEach(function (opt) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (get() === opt.value ? " on" : "");
+      b.dataset.value = opt.value;
+      b.textContent = opt.label;
+      b.addEventListener("click", function () {
+        set(opt.value);
+        el.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("on"); });
+        b.classList.add("on");
+      });
+      el.appendChild(b);
+    });
+  }
+  buildChips(document.getElementById("bg-themes"), [
+    { value: "original", label: "Original" },
+    { value: "preto", label: "Preto" }
+  ], function () { return bgTheme; }, function (v) {
+    bgTheme = v;
+    applyModeVisuals();
+  });
+  buildChips(document.getElementById("shapes"), [
+    { value: "nuvem", label: "Nuvem" },
+    { value: "esfera", label: "Esfera" },
+    { value: "anel", label: "Anel" },
+    { value: "espiral", label: "Espiral" },
+    { value: "chuva", label: "Chuva de estrelas" }
+  ], function () { return shape; }, function (v) {
+    shape = v;
+    particles.forEach(assignHome); // a mola anima a transição sozinha
+  });
+  buildChips(document.getElementById("finger-modes"), [
+    { value: "atrair", label: "Atrair" },
+    { value: "repelir", label: "Repelir" },
+    { value: "redemoinho", label: "Redemoinho" }
+  ], function () { return fingerMode; }, function (v) { fingerMode = v; });
+
+  var sliderEls = {};
+  function bindSlider(id, outId, key, format) {
+    var input = document.getElementById(id);
+    var out = document.getElementById(outId);
+    function paint() { // preenchimento azul do trilho, estilo iOS
+      var min = parseFloat(input.min), max = parseFloat(input.max);
+      var pct = ((parseFloat(input.value) - min) / (max - min)) * 100;
+      input.style.setProperty("--fill", pct.toFixed(1) + "%");
+    }
+    sliderEls[key] = { input: input, out: out, format: format, paint: paint };
+    input.value = settings[key];
+    out.textContent = format(settings[key]);
+    paint();
+    input.addEventListener("input", function () {
+      settings[key] = parseFloat(input.value);
+      out.textContent = format(settings[key]);
+      paint();
+      pokeUi();
+    });
+  }
+  function refreshSliders() {
+    Object.keys(sliderEls).forEach(function (key) {
+      var el = sliderEls[key];
+      el.input.value = settings[key];
+      el.out.textContent = el.format(settings[key]);
+      el.paint();
+    });
+  }
+  // densidade adaptativa à tela: milhares de grãos finos, com respiro entre eles
+  settings.count = Math.round(Math.max(4300, Math.min(7600, (window.innerWidth * window.innerHeight) / 52)) / 100) * 100;
+  var defaultSettings = {};
+  Object.keys(settings).forEach(function (k) { defaultSettings[k] = settings[k]; });
+  function fmtX(v) { return v.toFixed(2).replace(".", ",") + "×"; }
+  function fmtPct(v) { return Math.round(v * 100) + "%"; }
+  bindSlider("s-count", "o-count", "count", function (v) { return String(Math.round(v)); });
+  bindSlider("s-size", "o-size", "size", fmtX);
+  bindSlider("s-sep", "o-sep", "sep", fmtPct);
+  bindSlider("s-orbit", "o-orbit", "orbit", fmtPct);
+  bindSlider("s-giro", "o-giro", "giro", fmtX);
+  bindSlider("s-speed", "o-speed", "speed", fmtX);
+  bindSlider("s-glow", "o-glow", "glow", fmtX);
+  bindSlider("s-voice", "o-voice", "voiceSens", fmtX);
+
+  /* voltar ao ponto bom (os 80%) de uma vez */
+  function refreshChips(id, value) {
+    document.querySelectorAll("#" + id + " .chip").forEach(function (c) {
+      c.classList.toggle("on", c.dataset.value === value);
+    });
+  }
+  document.getElementById("btn-reset").addEventListener("click", function () {
+    Object.keys(defaultSettings).forEach(function (k) { settings[k] = defaultSettings[k]; });
+    shape = "nuvem";
+    fingerMode = "atrair";
+    colorKey = "azul";
+    bgTheme = "original";
+    particles.forEach(assignHome);
+    refreshSliders();
+    refreshChips("bg-themes", bgTheme);
+    refreshChips("shapes", shape);
+    refreshChips("finger-modes", fingerMode);
+    colorsEl.querySelectorAll(".swatch").forEach(function (sw) {
+      sw.classList.toggle("on", sw.dataset.key === colorKey);
+    });
+    stopCamera();
+    mode = "quick";
+    applyModeVisuals();
+    toast("De volta ao Quick Start original.");
+    pokeUi();
+  });
+
+  /* cápsula de Liquid Glass que desliza até a opção selecionada */
+  var pillHosts = [];
+  function updatePills() {
+    pillHosts.forEach(function (host) {
+      var on = host.el.querySelector(".on");
+      if (!on || !on.offsetWidth) { host.pill.style.opacity = "0"; return; }
+      host.pill.style.width = on.offsetWidth + "px";
+      host.pill.style.height = on.offsetHeight + "px";
+      host.pill.style.transform = "translate(" + on.offsetLeft + "px," + on.offsetTop + "px)";
+      host.pill.style.opacity = "1";
+    });
+  }
+  [document.querySelector("#bar .seg")].concat(
+    Array.prototype.slice.call(document.querySelectorAll(".chips"))
+  ).forEach(function (el) {
+    if (!el) return;
+    var pill = document.createElement("span");
+    pill.className = "glass-pill";
+    pill.setAttribute("aria-hidden", "true");
+    el.insertBefore(pill, el.firstChild);
+    pillHosts.push({ el: el, pill: pill });
+    el.addEventListener("click", function () { requestAnimationFrame(updatePills); });
+  });
+  document.getElementById("btn-panel").addEventListener("click", function () {
+    requestAnimationFrame(updatePills);
+  });
+  document.getElementById("btn-reset").addEventListener("click", function () {
+    requestAnimationFrame(updatePills);
+  });
+  window.addEventListener("resize", function () { requestAnimationFrame(updatePills); });
+  requestAnimationFrame(updatePills);
+
+  var panelBtn = document.getElementById("btn-panel");
+  panelBtn.addEventListener("click", function () {
+    var open = panelEl.classList.toggle("open");
+    panelBtn.classList.toggle("on", open);
+    panelBtn.setAttribute("aria-expanded", String(open));
+    pokeUi();
+  });
+
+  /* ================= salvar imagem ================= */
+  function drawCover(g, source, sw, sh, dw, dh) {
+    var scale = Math.max(dw / sw, dh / sh);
+    var w = sw * scale, h = sh * scale;
+    g.drawImage(source, (dw - w) / 2, (dh - h) / 2, w, h);
+  }
+  document.getElementById("btn-save").addEventListener("click", function () {
+    var out = document.createElement("canvas");
+    out.width = Math.round(W * DPR);
+    out.height = Math.round(H * DPR);
+    var g = out.getContext("2d");
+    g.fillStyle = bgFill();
+    g.fillRect(0, 0, out.width, out.height);
+    if (mode === "photo" && photoEl.naturalWidth) {
+      g.filter = "brightness(0.68) saturate(1.05)";
+      drawCover(g, photoEl, photoEl.naturalWidth, photoEl.naturalHeight, out.width, out.height);
+      g.filter = "none";
+    } else if (mode === "camera" && cameraEl.videoWidth) {
+      g.filter = "brightness(0.82)";
+      if (facing === "user") {
+        g.save();
+        g.translate(out.width, 0);
+        g.scale(-1, 1);
+        drawCover(g, cameraEl, cameraEl.videoWidth, cameraEl.videoHeight, out.width, out.height);
+        g.restore();
+      } else {
+        drawCover(g, cameraEl, cameraEl.videoWidth, cameraEl.videoHeight, out.width, out.height);
+      }
+      g.filter = "none";
+    } else if (!isLight()) {
+      // halo da nebulosa atrás da nuvem (só no fundo preto)
+      var preset = PRESETS[colorKey];
+      var grad = g.createRadialGradient(out.width / 2, out.height * 0.46, 0, out.width / 2, out.height * 0.46, Math.min(out.width, out.height) * 0.65);
+      grad.addColorStop(0, preset.nebula);
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, out.width, out.height);
+    }
+    g.drawImage(canvas, 0, 0);
+    out.toBlob(function (blob) {
+      if (!blob) { toast("Não consegui gerar a imagem agora. Tenta de novo."); return; }
+      var file = new File([blob], "quick-start.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: "Quick Start" }).catch(function () {});
+      } else {
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "quick-start.png";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        toast("Imagem salva.");
+      }
+    }, "image/png");
+  });
+
+  document.getElementById("btn-full").addEventListener("click", function () {
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(function () {});
+    } else if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(function () {
+        toast("Tela cheia não está disponível aqui — mas a nuvem já ocupa tudo.");
+      });
+    } else {
+      toast("Tela cheia não está disponível aqui — mas a nuvem já ocupa tudo.");
+    }
+  });
+
+  /* ================= mostrar / esconder controles ================= */
+  var hideTimer = null, showTimer = null;
+  function hideUi() {
+    if (panelEl.classList.contains("open") || voice.active) { pokeUi(); return; }
+    uiEl.classList.add("hidden");
+    clearTimeout(showTimer);
+    showTimer = setTimeout(function () {
+      if (uiEl.classList.contains("hidden")) showUiBtn.classList.add("show");
+    }, 650);
+  }
+  function pokeUi() {
+    uiEl.classList.remove("hidden");
+    clearTimeout(showTimer);
+    showUiBtn.classList.remove("show");
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(hideUi, 5000);
+  }
+  uiEl.addEventListener("pointerdown", pokeUi);
+  showUiBtn.addEventListener("click", pokeUi);
+
+  /* ================= toast ================= */
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 4200);
+  }
+
+  /* ================= partida ================= */
+  buildSprites();
+  resize();
+  initParticles();
+  scatterToHomes(true);
+  applyModeVisuals();
+  pokeUi();
+  setTimeout(function () { titleEl.classList.add("gone"); }, 5200);
+  requestAnimationFrame(frame);
 })();
 </script>
-</body></html>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
