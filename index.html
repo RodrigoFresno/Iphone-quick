@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="light" />
 <link rel="icon" type="image/png" href="icon.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="manifest" href="manifest.webmanifest" />
@@ -17,7 +17,7 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; }
   body {
-    margin: 0; background: #000; color: #fff; overflow: hidden;
+    margin: 0; background: #f7f7fa; color: #fff; overflow: hidden;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
     overscroll-behavior: none; -webkit-user-select: none; user-select: none;
     -webkit-touch-callout: none;
@@ -45,7 +45,9 @@
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; min-height: 40px; }
   button:focus-visible, input:focus-visible { outline: 2px solid #57c8ff; outline-offset: 2px; }
 
-  #stage { position: fixed; inset: 0; background: #000; touch-action: none; }
+  #stage { position: fixed; inset: 0; background: #f7f7fa; touch-action: none; }
+  body:not(.light) { background: #000; }
+  body:not(.light) #stage { background: #000; }
   #photo, #camera {
     position: absolute; inset: 0; width: 100%; height: 100%;
     object-fit: cover; display: none; pointer-events: none;
@@ -354,7 +356,7 @@
   }
 </style>
 </head>
-<body>
+<body class="light">
 
 <div id="stage">
   <img id="photo" alt="" />
@@ -701,7 +703,8 @@
   /* ================= tamanho ================= */
   function resize() {
     DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
+    W = window.innerWidth || document.documentElement.clientWidth || 390;
+    H = window.innerHeight || document.documentElement.clientHeight || 844;
     canvas.width = Math.round(W * DPR);
     canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -710,6 +713,8 @@
   }
   window.addEventListener("resize", resize);
   window.addEventListener("orientationchange", function () { setTimeout(resize, 120); });
+  window.addEventListener("pageshow", resize);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) resize(); });
 
   /* ================= interação ================= */
   var pointers = new Map();
@@ -1434,12 +1439,12 @@
   scatterToHomes(true);
   applyModeVisuals();
   pokeUi();
-  requestAnimationFrame(frame);
+  frame(performance.now()); // primeiro frame já pintado, mesmo se o rAF atrasar no webview
 })();
 </script>
 <script>
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => reg.update()).catch(() => {}));
 }
 </script>
 </body>
