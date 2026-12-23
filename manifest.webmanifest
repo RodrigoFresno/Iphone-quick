@@ -1,7 +1,7 @@
 {
   "name": "Quick Start",
   "short_name": "Quick Start",
-  "description": "Estúdio de partículas do Quick Start: toque, foto, câmera e voz.",
+  "description": "Estúdio de partículas do Quick Start: toque, foto, câmera, voz e gravidade com o giroscópio.",
   "lang": "pt-BR",
   "start_url": ".",
   "scope": ".",
@@ -10,7 +10,17 @@
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "icons": [
-    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
-    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }

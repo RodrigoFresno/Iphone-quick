@@ -4,50 +4,69 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
 <meta name="color-scheme" content="light" />
-<link rel="icon" type="image/png" href="icon.png" />
-<link rel="apple-touch-icon" href="apple-touch-icon.png" />
-<link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#ffffff" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="Quick Start" />
+<link rel="icon" type="image/png" href="icon.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
 <title>Quick Start</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { height: 100%; }
+  html, body { height: 100%; height: 100dvh; }
+  html { background: #f7f7fa; }
   body {
-    margin: 0; background: #f7f7fa; color: #fff; overflow: hidden;
+    margin: 0; background: #000; color: #fff; overflow: hidden;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
     overscroll-behavior: none; -webkit-user-select: none; user-select: none;
     -webkit-touch-callout: none;
-    /* material Liquid Glass (fundo escuro / foto / câmera) */
-    --glass-bg: linear-gradient(135deg, rgba(255,255,255,.20), rgba(255,255,255,.05) 42%, rgba(255,255,255,.12) 78%, rgba(255,255,255,.04));
-    --glass-tint: rgba(24,26,36,.36);
-    --glass-rim: linear-gradient(160deg, rgba(255,255,255,.85), rgba(255,255,255,.10) 34%, rgba(255,255,255,.30) 68%, rgba(255,255,255,.55));
-    --glass-border: rgba(255,255,255,.28);
-    --glass-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(255,255,255,.10),
-      inset 1px 0 0 rgba(255,255,255,.14), inset -1px 0 0 rgba(255,255,255,.08),
-      0 18px 44px rgba(0,0,0,.42), 0 4px 14px rgba(0,0,0,.30);
-    --glass-inner: rgba(255,255,255,.10);
-    --glass-inner-border: rgba(255,255,255,.20);
-    --glass-inner-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(255,255,255,.06), 0 4px 14px rgba(0,0,0,.22);
-    --pill-bg: linear-gradient(135deg, rgba(255,255,255,.46), rgba(255,255,255,.20) 45%, rgba(255,255,255,.34));
-    --pill-border: rgba(255,255,255,.55);
-    --pill-shadow: inset 0 1px 0 rgba(255,255,255,.75), inset 0 -1px 0 rgba(255,255,255,.18), 0 6px 18px rgba(0,0,0,.30);
+    /* Liquid Glass TRANSLÚCIDO (a opção clara do iPhone, não a opaca):
+       preenchimento quase zero — só um véu fumê — blur mínimo para os
+       grãos atrás ficarem nítidos e vivos através do vidro, saturação
+       alta para o azul atravessar aceso, e o vidro se lendo pelo
+       chanfro: aresta especular, aberração cromática fininha nas
+       laterais, luz no topo e sombra interna embaixo. A refração de
+       verdade nas bordas vem do anel .refract-ring (cópia do fundo
+       comprimida no chanfro, entortando os grãos ao passar pela borda),
+       que funciona no Safari do iPhone sem depender de filtro SVG. */
+    --glass-bg: linear-gradient(135deg, rgba(255,255,255,.045), rgba(255,255,255,.008) 42%, rgba(175,210,255,.025) 78%, rgba(255,255,255,.005));
+    --glass-tint: rgba(12,18,34,.02);
+    --glass-rim: linear-gradient(160deg, rgba(255,255,255,.95), rgba(255,255,255,.24) 26%, rgba(140,190,255,.10) 52%, rgba(255,255,255,.40) 82%, rgba(255,255,255,.78));
+    --glass-border: rgba(255,255,255,.20);
+    --glass-shadow: inset 0 1px 0 rgba(255,255,255,.62), inset 0 -1px 0 rgba(255,255,255,.16),
+      inset 1px 0 0 rgba(255,255,255,.20), inset -1px 0 0 rgba(160,200,255,.14),
+      inset 0 14px 24px -12px rgba(255,255,255,.18), inset 0 -16px 26px -12px rgba(90,140,255,.20),
+      inset 14px 0 24px -14px rgba(255,80,130,.15), inset -14px 0 24px -14px rgba(0,210,255,.17),
+      0 18px 40px rgba(0,0,0,.32), 0 3px 10px rgba(0,0,0,.22);
+    --inner-bg: linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,255,255,.008) 45%, rgba(170,205,255,.02));
+    --inner-border: rgba(255,255,255,.22);
+    --inner-shadow: inset 0 1px 0 rgba(255,255,255,.58), inset 0 -1px 0 rgba(255,255,255,.14),
+      inset 0 10px 18px -10px rgba(255,255,255,.20), inset 0 -12px 20px -10px rgba(90,140,255,.18),
+      inset 10px 0 18px -12px rgba(255,80,130,.13), inset -10px 0 18px -12px rgba(0,210,255,.15),
+      0 5px 16px rgba(0,0,0,.18);
+    --pill-bg: linear-gradient(135deg, rgba(255,255,255,.15), rgba(255,255,255,.05) 50%, rgba(190,220,255,.09));
+    --pill-border: rgba(255,255,255,.46);
+    --pill-shadow: inset 0 1px 0 rgba(255,255,255,.78), inset 0 -1px 0 rgba(255,255,255,.20),
+      inset 0 10px 18px -10px rgba(255,255,255,.24), inset 0 -12px 20px -10px rgba(90,140,255,.18),
+      inset 10px 0 18px -12px rgba(255,80,130,.12), inset -10px 0 18px -12px rgba(0,210,255,.14),
+      0 5px 16px rgba(0,0,0,.22);
+    --seg-bg: rgba(255,255,255,.025);
     --ink: #fff;
-    --ink-2: rgba(235,235,245,.68);
-    --ink-3: rgba(235,235,245,.48);
-    --track-fill: rgba(64,156,255,.92);
-    --track-rest: rgba(255,255,255,.24);
-    --thumb-bg: linear-gradient(150deg, rgba(255,255,255,.98), rgba(255,255,255,.62) 55%, rgba(220,235,255,.78));
+    --ink-2: rgba(240,240,248,.82);
+    --ink-3: rgba(235,235,245,.62);
+    --track-fill: rgba(64,156,255,.85);
+    --track-rest: rgba(255,255,255,.18);
+    --thumb-bg: linear-gradient(150deg, rgba(255,255,255,.42), rgba(255,255,255,.12) 55%, rgba(205,232,255,.22));
   }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; min-height: 40px; }
   button:focus-visible, input:focus-visible { outline: 2px solid #57c8ff; outline-offset: 2px; }
 
-  #stage { position: fixed; inset: 0; background: #f7f7fa; touch-action: none; }
-  body:not(.light) { background: #000; }
-  body:not(.light) #stage { background: #000; }
+  #stage {
+    position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh;
+    background: #000; touch-action: none;
+  }
   #photo, #camera {
     position: absolute; inset: 0; width: 100%; height: 100%;
     object-fit: cover; display: none; pointer-events: none;
@@ -66,13 +85,9 @@
     0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: .9; }
     50% { transform: translate(-50%,-50%) scale(1.09); opacity: 1; }
   }
-  #vignette {
-    position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(ellipse at 50% 46%, transparent 52%, rgba(0,0,0,.55) 100%);
-  }
   #canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-  /* ---------- título: tela de configuração do iOS ---------- */
+  /* ---------- título: maçã + Quick Start ---------- */
   #title {
     position: fixed; left: 0; right: 0; z-index: 5; text-align: center; pointer-events: none;
     top: calc(env(safe-area-inset-top, 0px) + 40px);
@@ -88,26 +103,40 @@
     filter: drop-shadow(0 2px 24px rgba(0,0,0,.65));
   }
 
-  /* ---------- Liquid Glass ---------- */
+  /* ---------- Liquid Glass translúcido ---------- */
   #ui {
     position: fixed; left: 0; right: 0; z-index: 10;
-    bottom: 0; padding: 0 12px calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 12px);
+    bottom: 0;
+    padding: 0 max(10px, env(safe-area-inset-right, 0px))
+      calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 10px)
+      max(10px, env(safe-area-inset-left, 0px));
     display: flex; flex-direction: column; align-items: center; gap: 10px;
     transition: opacity .55s ease, transform .55s ease;
   }
   #ui.hidden { opacity: 0; transform: translateY(14px); pointer-events: none; }
   .glass {
-    position: relative;
+    position: relative; isolation: isolate;
     background: var(--glass-bg), var(--glass-tint);
-    -webkit-backdrop-filter: blur(20px) saturate(190%) brightness(1.08);
-    backdrop-filter: blur(20px) saturate(190%) brightness(1.08);
-    border: 1px solid var(--glass-border); border-radius: 32px;
+    /* blur mínimo: os grãos atrás nítidos e se mexendo através do vidro,
+       só saturados/contrastados como na barra do iPhone */
+    -webkit-backdrop-filter: blur(.8px) saturate(215%) contrast(1.04);
+    backdrop-filter: blur(.8px) saturate(215%) contrast(1.04);
+    border: 1px solid var(--glass-border); border-radius: 34px;
     box-shadow: var(--glass-shadow);
     color: var(--ink);
+    text-shadow: 0 1px 12px rgba(0,0,0,.38);
+  }
+  body.light .glass { text-shadow: 0 1px 10px rgba(255,255,255,.55); }
+  /* contorno interno do chanfro: a linha de luz onde o vidro entorta */
+  #bar::after, #toast::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(118% 165% at 50% 50%, transparent 76%, rgba(255,255,255,.10) 92%, rgba(150,195,255,.07) 100%),
+      linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,0) 30%, rgba(255,255,255,0) 80%, rgba(150,195,255,.04));
   }
   /* aresta especular: o fio de luz correndo pela borda do vidro */
   .glass::before {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; z-index: 2;
     background: var(--glass-rim);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor; mask-composite: exclude;
@@ -115,87 +144,159 @@
   }
   #panel::before { display: none; } /* painel rola: a aresta vem da borda + sombra interna */
 
+  /* anel de refração: cópia do fundo (canvas das partículas) comprimida
+     dentro do chanfro — o que está logo fora do vidro aparece entortado
+     para dentro da borda, e o centro fica transparente/nítido.
+     Fica acima do fundo do vidro e abaixo do texto. */
+  .refract-ring {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    border-radius: inherit; pointer-events: none; z-index: -1;
+    filter: saturate(180%) contrast(1.09);
+    -webkit-mask-image: radial-gradient(122% 185% at 50% 50%, transparent 66%, rgba(0,0,0,.55) 84%, #000 96%);
+    mask-image: radial-gradient(122% 185% at 50% 50%, transparent 66%, rgba(0,0,0,.55) 84%, #000 96%);
+  }
+  #bar > .refract-ring {
+    -webkit-mask-image: radial-gradient(116% 152% at 50% 50%, transparent 71%, rgba(0,0,0,.55) 87%, #000 97%);
+    mask-image: radial-gradient(116% 152% at 50% 50%, transparent 71%, rgba(0,0,0,.55) 87%, #000 97%);
+  }
+  #show-ui > .refract-ring, .icon-btn > .refract-ring {
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 60%, rgba(0,0,0,.55) 82%, #000 95%);
+    mask-image: radial-gradient(circle at 50% 50%, transparent 60%, rgba(0,0,0,.55) 82%, #000 95%);
+  }
+
   /* brilho que atravessa o vidro ao tocar + deformação líquida */
-  button.glass, .chip, .seg button, .icon-btn, .panel-actions button, #show-ui {
+  button.glass, .chip, .seg button, .icon-btn, .panel-actions button, #show-ui,
+  .action-btn, .context-btn {
     position: relative; overflow: hidden;
     transition: transform .45s cubic-bezier(.3,1.6,.4,1), background .3s ease, color .3s ease, box-shadow .3s ease;
   }
-  button.glass::after, .chip::after, .icon-btn::after, .panel-actions button::after, #show-ui::after {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%);
+  .chip, .icon-btn, .panel-actions button, #show-ui, .action-btn, .context-btn { isolation: isolate; z-index: 0; }
+  button.glass::after, .chip::after, .icon-btn::after, .panel-actions button::after, #show-ui::after,
+  .action-btn::after, .context-btn::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.40) 50%, transparent 70%);
     transform: translateX(-130%); opacity: 0;
   }
-  button.glass:active, .chip:active, .icon-btn:active, .panel-actions button:active, #show-ui:active {
+  button.glass:active, .chip:active, .icon-btn:active, .panel-actions button:active, #show-ui:active,
+  .action-btn:active, .context-btn:active {
     transform: scale(.94, .90);
     transition-duration: .12s;
   }
   button.glass:active::after, .chip:active::after, .icon-btn:active::after,
-  .panel-actions button:active::after, #show-ui:active::after {
+  .panel-actions button:active::after, #show-ui:active::after,
+  .action-btn:active::after, .context-btn:active::after {
     transform: translateX(130%); opacity: 1;
     transition: transform .55s ease, opacity .15s ease;
   }
   .seg button:active { transform: scale(.95); transition-duration: .12s; }
 
-  /* cápsula de vidro que desliza até a opção selecionada */
+  /* cápsula de vidro que desliza até a opção selecionada: fumê mais
+     fundo que o resto (igual à cápsula selecionada da barra do iPhone),
+     ainda translúcida — os grãos atravessam ela também */
   .glass-pill {
     position: absolute; left: 0; top: 0; z-index: 0; border-radius: 999px; pointer-events: none;
+    isolation: isolate; overflow: hidden;
     background: var(--pill-bg);
     border: 1px solid var(--pill-border);
     box-shadow: var(--pill-shadow);
-    -webkit-backdrop-filter: blur(8px) saturate(180%); backdrop-filter: blur(8px) saturate(180%);
     opacity: 0;
-    transition: transform .5s cubic-bezier(.32,1.35,.38,1), width .5s cubic-bezier(.32,1.35,.38,1),
-      height .5s cubic-bezier(.32,1.35,.38,1), opacity .3s ease;
+    transition: transform .55s cubic-bezier(.30,1.45,.35,1), width .55s cubic-bezier(.30,1.45,.35,1),
+      height .55s cubic-bezier(.30,1.45,.35,1), opacity .3s ease;
+  }
+  .glass-pill::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: 2;
+    background: var(--glass-rim);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
   }
 
   #bar {
-    display: flex; align-items: center; gap: 8px; padding: 7px;
-    width: min(560px, 100%); border-radius: 999px;
+    display: flex; flex-direction: column; gap: 8px; padding: 8px;
+    width: min(560px, 100%); border-radius: 34px;
   }
+  .bar-row { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; width: 100%; }
   .seg {
     position: relative; display: flex; flex: 1; padding: 3px; border-radius: 999px;
-    background: rgba(0,0,0,.16);
-    box-shadow: inset 0 1px 3px rgba(0,0,0,.28), inset 0 -1px 0 rgba(255,255,255,.14);
+    background: var(--seg-bg);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,.14), inset 0 -1px 1px rgba(255,255,255,.30),
+      inset 1px 0 1px rgba(255,255,255,.10), inset -1px 0 1px rgba(255,255,255,.10);
   }
   .seg button {
-    position: relative; z-index: 1; flex: 1; min-height: 42px; padding: 0 6px; border-radius: 999px;
+    position: relative; z-index: 1; flex: 1; min-height: 44px; padding: 0 6px; border-radius: 999px;
     font-size: 15px; font-weight: 500; letter-spacing: -.01em; color: var(--ink-2);
     white-space: nowrap; background: transparent;
   }
   .seg button.on { color: #fff; font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
   .icon-btn {
-    flex: none; width: 48px; height: 48px; min-height: 48px; border-radius: 50%;
+    flex: none; width: 46px; height: 46px; min-height: 46px; border-radius: 50%;
     display: grid; place-items: center; color: var(--ink);
-    background: var(--glass-bg), var(--glass-inner);
-    border: 1px solid var(--glass-inner-border);
-    box-shadow: var(--glass-inner-shadow);
+    background: var(--inner-bg);
+    border: 1px solid var(--inner-border);
+    box-shadow: var(--inner-shadow);
   }
-  .icon-btn.on { background: linear-gradient(135deg, rgba(120,200,255,.55), rgba(10,132,255,.45)); color: #fff; }
+  .icon-btn.on {
+    background: linear-gradient(135deg, rgba(110,200,255,.26), rgba(10,132,255,.19) 55%, rgba(0,90,220,.22));
+    color: #fff; text-shadow: 0 1px 10px rgba(0,60,160,.55);
+  }
   .icon-btn svg { width: 21px; height: 21px; position: relative; z-index: 1; }
 
-  #context { display: none; gap: 8px; }
+  #context { position: relative; z-index: 1; display: none; gap: 8px; width: 100%; }
   #context.show { display: flex; }
-  #context button {
-    min-height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 500; letter-spacing: -.01em;
+  .context-btn {
+    flex: 1; min-height: 44px; padding: 0 16px; border-radius: 999px;
+    font-size: 15px; font-weight: 500; letter-spacing: -.01em; color: var(--ink);
+    background: var(--inner-bg);
+    border: 1px solid var(--inner-border);
+    box-shadow: var(--inner-shadow);
   }
 
-  /* ---------- botão de voz ---------- */
-  #voice-btn {
-    display: flex; align-items: center; gap: 10px;
-    min-height: 54px; padding: 0 22px; border-radius: 999px;
-    font-size: 16px; font-weight: 600; letter-spacing: -.01em;
+  /* ---------- voz e gravidade, dentro da barra ---------- */
+  #action-row { position: relative; z-index: 1; display: flex; gap: 8px; width: 100%; }
+  .action-btn {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 9px; min-width: 0;
+    min-height: 50px; padding: 0 14px; border-radius: 999px;
+    font-size: 16px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap;
+    color: var(--ink);
+    background: var(--inner-bg);
+    border: 1px solid var(--inner-border);
+    box-shadow: var(--inner-shadow);
   }
-  #voice-btn svg { width: 20px; height: 20px; flex: none; position: relative; z-index: 1; }
-  #voice-btn > span { position: relative; z-index: 1; }
+  /* aresta especular nos botões internos: fio de luz correndo pela borda */
+  .action-btn::before, .context-btn::before, .icon-btn::before,
+  .chip::before, .panel-actions button::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: var(--glass-rim);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none; z-index: 1;
+  }
+  .action-btn svg { width: 20px; height: 20px; flex: none; position: relative; z-index: 1; }
+  .action-btn > span { position: relative; z-index: 1; }
+  @media (max-width: 390px) {
+    .action-btn { padding: 0 10px; font-size: 15px; gap: 7px; }
+  }
+  /* ativo = vidro tingido translúcido: o azul das partículas atravessa
+     o roxo/azul do botão, igual à barra do iPhone — nunca opaco */
+  #gravity-btn.on {
+    background: linear-gradient(135deg, rgba(178,155,255,.30), rgba(124,58,237,.21) 55%, rgba(76,29,149,.25));
+    color: #fff; text-shadow: 0 1px 12px rgba(50,10,110,.65), 0 0 3px rgba(50,10,110,.45);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.72), inset 0 -1px 0 rgba(255,255,255,.20),
+      inset 0 10px 18px -10px rgba(255,255,255,.36), inset 0 -12px 20px -10px rgba(60,20,150,.30),
+      inset 10px 0 18px -12px rgba(255,120,190,.16), inset -10px 0 18px -12px rgba(120,200,255,.18),
+      0 0 20px rgba(124,58,237,.30), 0 10px 26px rgba(60,20,140,.26);
+  }
   #voice-btn.on {
-    background: linear-gradient(135deg, rgba(140,210,255,.75), rgba(10,132,255,.62) 55%, rgba(0,90,220,.68));
-    color: #fff;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(255,255,255,.15),
-      0 0 calc(16px + var(--v, 0) * 42px) rgba(10,132,255,.75), 0 14px 34px rgba(0,60,160,.45);
+    background: linear-gradient(135deg, rgba(130,210,255,.28), rgba(10,132,255,.21) 55%, rgba(0,90,220,.25));
+    color: #fff; text-shadow: 0 1px 12px rgba(0,50,140,.65), 0 0 3px rgba(0,50,140,.45);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.72), inset 0 -1px 0 rgba(255,255,255,.20),
+      inset 0 10px 18px -10px rgba(255,255,255,.36), inset 0 -12px 20px -10px rgba(0,80,200,.30),
+      inset 10px 0 18px -12px rgba(255,120,190,.14), inset -10px 0 18px -12px rgba(0,220,255,.18),
+      0 0 calc(12px + var(--v, 0) * 34px) rgba(10,132,255,.48), 0 10px 26px rgba(0,60,160,.26);
     transform: scale(calc(1 + var(--v, 0) * .045));
   }
   #voice-btn.on:active { transform: scale(.94, .90); }
-  .meter { display: flex; align-items: flex-end; gap: 2.5px; height: 16px; }
+  .meter { position: relative; z-index: 1; display: flex; align-items: flex-end; gap: 2.5px; height: 16px; }
   .meter i {
     width: 3.5px; border-radius: 2px; background: currentColor; opacity: .3;
     height: calc(4px + var(--v, 0) * 12px * var(--k, 1));
@@ -205,8 +306,8 @@
 
   /* ---------- painel do estúdio ---------- */
   #panel {
-    width: min(560px, 100%); padding: 20px 20px 12px; border-radius: 36px;
-    max-height: 62dvh; overflow-y: auto; overscroll-behavior: contain;
+    width: min(560px, 100%); padding: 20px 20px 12px; border-radius: 34px;
+    max-height: 56dvh; overflow-y: auto; overscroll-behavior: contain;
     display: none; scrollbar-width: none;
   }
   #panel::-webkit-scrollbar { display: none; }
@@ -234,12 +335,13 @@
   .chip {
     position: relative; z-index: 1;
     min-height: 42px; padding: 0 17px; border-radius: 999px; font-size: 15px; font-weight: 500; letter-spacing: -.01em;
-    background: var(--glass-bg), var(--glass-inner);
-    border: 1px solid var(--glass-inner-border);
-    box-shadow: var(--glass-inner-shadow);
+    background: var(--inner-bg);
+    border: 1px solid var(--inner-border);
+    box-shadow: var(--inner-shadow);
     color: var(--ink);
   }
   .chip.on { background: transparent; border-color: transparent; box-shadow: none; color: #fff; font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+  .chip.on::before { opacity: 0; }
   .slider-row { display: flex; align-items: center; gap: 12px; min-height: 42px; }
   .slider-row label { flex: none; width: 112px; font-size: 15px; letter-spacing: -.01em; color: var(--ink); }
   .slider-row output { flex: none; width: 46px; text-align: right; font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
@@ -254,10 +356,11 @@
   input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none; width: 29px; height: 29px; border-radius: 50%;
     background: var(--thumb-bg);
-    border: 1px solid rgba(255,255,255,.85);
+    border: 1px solid rgba(255,255,255,.62);
     margin-top: -11px;
-    box-shadow: inset 0 1.5px 2px rgba(255,255,255,.95), inset 0 -2px 4px rgba(120,150,190,.35),
-      0 3px 10px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.25);
+    box-shadow: inset 0 1.5px 2px rgba(255,255,255,.95), inset 0 -2px 4px rgba(120,150,190,.30),
+      inset 3px 0 5px -2px rgba(255,90,140,.28), inset -3px 0 5px -2px rgba(0,200,255,.30),
+      0 3px 10px rgba(0,0,0,.30), 0 1px 3px rgba(0,0,0,.22);
     transition: transform .35s cubic-bezier(.3,1.6,.4,1);
   }
   input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.22, 1.14); }
@@ -268,22 +371,25 @@
   input[type="range"]::-moz-range-progress { height: 7px; border-radius: 999px; background: var(--track-fill); }
   input[type="range"]::-moz-range-thumb {
     width: 29px; height: 29px; border-radius: 50%; background: var(--thumb-bg);
-    border: 1px solid rgba(255,255,255,.85);
-    box-shadow: inset 0 1.5px 2px rgba(255,255,255,.95), 0 3px 10px rgba(0,0,0,.35);
+    border: 1px solid rgba(255,255,255,.62);
+    box-shadow: inset 0 1.5px 2px rgba(255,255,255,.95), 0 3px 10px rgba(0,0,0,.30);
   }
   .panel-actions { display: flex; gap: 9px; padding-bottom: 9px; }
   .panel-actions button {
     flex: 1; min-height: 50px; border-radius: 999px; font-size: 16px; font-weight: 600; letter-spacing: -.01em;
-    background: var(--glass-bg), var(--glass-inner);
-    border: 1px solid var(--glass-inner-border);
-    box-shadow: var(--glass-inner-shadow);
+    background: var(--inner-bg);
+    border: 1px solid var(--inner-border);
+    box-shadow: var(--inner-shadow);
     color: var(--ink);
     display: flex; align-items: center; justify-content: center; gap: 8px;
   }
   .panel-actions button.primary {
-    background: linear-gradient(135deg, rgba(140,210,255,.80), rgba(10,132,255,.68) 55%, rgba(0,90,220,.72));
-    border-color: rgba(255,255,255,.55); color: #fff;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(255,255,255,.15), 0 10px 26px rgba(0,90,220,.40);
+    background: linear-gradient(135deg, rgba(130,210,255,.30), rgba(10,132,255,.22) 55%, rgba(0,90,220,.26));
+    border-color: rgba(255,255,255,.45); color: #fff; text-shadow: 0 1px 12px rgba(0,50,140,.65), 0 0 3px rgba(0,50,140,.45);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.72), inset 0 -1px 0 rgba(255,255,255,.20),
+      inset 0 10px 18px -10px rgba(255,255,255,.36), inset 0 -12px 20px -10px rgba(0,80,200,.30),
+      inset 10px 0 18px -12px rgba(255,120,190,.14), inset -10px 0 18px -12px rgba(0,220,255,.18),
+      0 10px 26px rgba(0,90,220,.28);
   }
   .panel-actions svg { width: 19px; height: 19px; position: relative; z-index: 1; }
 
@@ -293,65 +399,93 @@
     bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 14px);
     display: none; place-items: center; color: var(--ink);
     background: var(--glass-bg), var(--glass-tint);
-    -webkit-backdrop-filter: blur(20px) saturate(190%) brightness(1.08);
-    backdrop-filter: blur(20px) saturate(190%) brightness(1.08);
+    -webkit-backdrop-filter: blur(.8px) saturate(215%) contrast(1.04);
+    backdrop-filter: blur(.8px) saturate(215%) contrast(1.04);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow);
   }
   #show-ui.show { display: grid; animation: pulse 2.6s ease-in-out infinite; }
   @keyframes pulse { 0%,100% { opacity: .6; } 50% { opacity: 1; } }
   #show-ui svg { width: 20px; height: 20px; position: relative; z-index: 1; }
+  #show-ui::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; z-index: 1;
+    background: var(--glass-rim);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
+  }
 
   #toast {
-    position: fixed; left: 50%; z-index: 20; max-width: min(440px, calc(100vw - 32px));
-    top: calc(env(safe-area-inset-top, 0px) + 18px); transform: translate(-50%, -16px);
+    position: fixed; left: 50%; z-index: 20; width: max-content; max-width: min(440px, calc(100vw - 32px));
+    /* abaixo do título: com o vidro translúcido, sobrepor a maçã + Quick
+       Start misturaria os dois textos através do aviso */
+    top: calc(env(safe-area-inset-top, 0px) + 100px); transform: translate(-50%, -16px);
+    background: linear-gradient(135deg, rgba(120,135,165,.07), rgba(120,135,165,.02)), var(--glass-bg), var(--glass-tint);
     padding: 13px 20px; border-radius: 999px; font-size: 15px; line-height: 1.4; text-align: center;
     opacity: 0; pointer-events: none; transition: opacity .4s, transform .4s;
   }
   #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  /* ---------- tema Original: vidro claro sobre o branco do Quick Start ---------- */
+  /* ---------- tema Original: vidro fumê translúcido sobre o branco,
+     igual à cápsula cinza da barra do iPhone na foto — nada de branco
+     leitoso: o azul atravessa, o fumê só dá leitura ao vidro ---------- */
   body.light {
-    --glass-bg: linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.28) 42%, rgba(255,255,255,.48) 78%, rgba(255,255,255,.24));
-    --glass-tint: rgba(255,255,255,.30);
-    --glass-rim: linear-gradient(160deg, rgba(255,255,255,.98), rgba(255,255,255,.35) 34%, rgba(190,215,255,.55) 68%, rgba(255,255,255,.85));
-    --glass-border: rgba(255,255,255,.75);
-    --glass-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(120,150,200,.18),
-      inset 1px 0 0 rgba(255,255,255,.55), inset -1px 0 0 rgba(120,150,200,.12),
-      0 18px 44px rgba(40,70,140,.18), 0 4px 14px rgba(40,70,140,.12);
-    --glass-inner: rgba(255,255,255,.38);
-    --glass-inner-border: rgba(255,255,255,.70);
-    --glass-inner-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(120,150,200,.14), 0 4px 14px rgba(40,70,140,.12);
-    --pill-bg: linear-gradient(135deg, rgba(255,255,255,.98), rgba(255,255,255,.78) 45%, rgba(235,244,255,.92));
-    --pill-border: rgba(255,255,255,.95);
-    --pill-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(120,150,200,.16), 0 5px 16px rgba(40,70,140,.20);
-    --ink: #1c1c1e;
-    --ink-2: rgba(60,60,67,.72);
-    --ink-3: rgba(60,60,67,.52);
-    --track-fill: rgba(0,122,255,.92);
-    --track-rest: rgba(120,120,128,.26);
-    --thumb-bg: linear-gradient(150deg, #fff, rgba(255,255,255,.78) 55%, rgba(225,238,255,.9));
+    --glass-bg: linear-gradient(135deg, rgba(86,100,130,.085), rgba(86,100,130,.032) 42%, rgba(255,255,255,.05) 78%, rgba(86,100,130,.024));
+    --glass-tint: rgba(70,84,112,.022);
+    --glass-rim: linear-gradient(160deg, rgba(255,255,255,1), rgba(255,255,255,.42) 26%, rgba(150,180,230,.26) 52%, rgba(255,255,255,.72) 82%, rgba(255,255,255,.95));
+    --glass-border: rgba(255,255,255,.52);
+    --glass-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(90,120,175,.34),
+      inset 1px 0 0 rgba(255,255,255,.68), inset -1px 0 0 rgba(90,120,175,.20),
+      inset 0 14px 24px -12px rgba(255,255,255,.52), inset 0 -16px 26px -12px rgba(80,115,190,.28),
+      inset 14px 0 24px -14px rgba(255,90,140,.13), inset -14px 0 24px -14px rgba(0,190,255,.15),
+      0 18px 40px rgba(45,70,130,.20), 0 3px 10px rgba(45,70,130,.14);
+    --inner-bg: linear-gradient(135deg, rgba(70,86,118,.04), rgba(70,86,118,.012) 45%, rgba(255,255,255,.028));
+    --inner-border: rgba(255,255,255,.58);
+    --inner-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(90,120,175,.28),
+      inset 0 10px 18px -10px rgba(255,255,255,.56), inset 0 -12px 20px -10px rgba(80,115,190,.26),
+      inset 10px 0 18px -12px rgba(255,90,140,.11), inset -10px 0 18px -12px rgba(0,190,255,.13),
+      0 5px 16px rgba(45,70,130,.14);
+    --pill-bg: linear-gradient(135deg, rgba(72,88,120,.17), rgba(72,88,120,.10) 50%, rgba(255,255,255,.07));
+    --pill-border: rgba(255,255,255,.72);
+    --pill-shadow: inset 0 1px 0 rgba(255,255,255,.98), inset 0 -1px 0 rgba(90,120,175,.30),
+      inset 0 10px 18px -10px rgba(255,255,255,.60), inset 0 -12px 20px -10px rgba(80,115,190,.28),
+      inset 10px 0 18px -12px rgba(255,90,140,.11), inset -10px 0 18px -12px rgba(0,190,255,.13),
+      0 5px 16px rgba(45,70,130,.16);
+    --seg-bg: rgba(70,86,118,.045);
+    --ink: #17181c;
+    --ink-2: rgba(38,41,52,.80);
+    --ink-3: rgba(52,55,68,.64);
+    --track-fill: rgba(0,122,255,.85);
+    --track-rest: rgba(110,130,170,.22);
+    --thumb-bg: linear-gradient(150deg, rgba(255,255,255,.48), rgba(255,255,255,.17) 55%, rgba(225,238,255,.30));
   }
+  body.light { background: #f7f7fa; color: #17181c; }
   body.light #stage { background: #f7f7fa; }
   body.light #nebula { opacity: .2; }
-  body.light #vignette { background: radial-gradient(ellipse at 50% 46%, transparent 58%, rgba(0,0,0,.05) 100%); }
-  body.light #title h1 { color: #1c1c1e; text-shadow: none; }
+  body.light #title h1 { color: #17181c; text-shadow: none; }
   body.light #title .apple-mark { filter: none; }
-  body.light .seg { background: rgba(120,120,128,.14); box-shadow: inset 0 1px 3px rgba(60,70,100,.14), inset 0 -1px 0 rgba(255,255,255,.8); }
-  body.light .seg button.on { color: #1c1c1e; text-shadow: none; }
-  body.light .chip.on { color: #1c1c1e; text-shadow: none; }
+  body.light .glass {
+    -webkit-backdrop-filter: blur(.8px) saturate(215%) contrast(1.04);
+    backdrop-filter: blur(.8px) saturate(215%) contrast(1.04);
+  }
+  body.light #show-ui {
+    -webkit-backdrop-filter: blur(.8px) saturate(215%) contrast(1.04);
+    backdrop-filter: blur(.8px) saturate(215%) contrast(1.04);
+  }
+  body.light .seg { box-shadow: inset 0 1px 3px rgba(60,80,130,.15), inset 0 -1px 1px rgba(255,255,255,.85), inset 1px 0 1px rgba(255,255,255,.45), inset -1px 0 1px rgba(110,145,205,.14); }
+  body.light .seg button.on { color: #17181c; text-shadow: 0 1px 10px rgba(255,255,255,.60); }
+  body.light .chip.on { color: #17181c; text-shadow: 0 1px 10px rgba(255,255,255,.60); }
   body.light .swatch { border-color: rgba(255,255,255,.9); }
-  body.light .swatch.on { box-shadow: inset 0 2px 5px rgba(255,255,255,.7), inset 0 -4px 8px rgba(0,0,0,.25), 0 0 0 2.5px rgba(28,28,30,.85), 0 8px 20px rgba(40,70,140,.25); }
+  body.light .swatch.on { box-shadow: inset 0 2px 5px rgba(255,255,255,.7), inset 0 -4px 8px rgba(0,0,0,.25), 0 0 0 2.5px rgba(23,24,28,.85), 0 8px 20px rgba(45,70,130,.22); }
   body.light input[type="range"]::-webkit-slider-runnable-track { box-shadow: inset 0 1px 2px rgba(60,70,100,.20), inset 0 -1px 0 rgba(255,255,255,.7); }
-  body.light input[type="range"]::-webkit-slider-thumb { border-color: rgba(255,255,255,.95); box-shadow: inset 0 1.5px 2px #fff, inset 0 -2px 4px rgba(120,150,190,.28), 0 3px 10px rgba(40,70,140,.28), 0 1px 3px rgba(40,70,140,.18); }
-  body.light input[type="range"]::-moz-range-thumb { border-color: rgba(255,255,255,.95); box-shadow: inset 0 1.5px 2px #fff, 0 3px 10px rgba(40,70,140,.28); }
-  body.light .panel-actions button.primary { color: #fff; }
-  body.light #voice-btn.on { color: #fff; }
+  body.light input[type="range"]::-webkit-slider-thumb { border-color: rgba(255,255,255,.70); box-shadow: inset 0 1.5px 2px rgba(255,255,255,.95), inset 0 -2px 4px rgba(120,150,190,.28), inset 3px 0 5px -2px rgba(255,90,140,.24), inset -3px 0 5px -2px rgba(0,190,255,.26), 0 3px 10px rgba(45,70,130,.24), 0 1px 3px rgba(45,70,130,.14); }
+  body.light input[type="range"]::-moz-range-thumb { border-color: rgba(255,255,255,.70); box-shadow: inset 0 1.5px 2px rgba(255,255,255,.95), 0 3px 10px rgba(45,70,130,.24); }
 
   @media (prefers-reduced-motion: reduce) {
     #nebula { animation: none; }
     #show-ui.show { animation: none; }
-    .glass-pill, button.glass, .chip, .seg button, .icon-btn, .panel-actions button, #show-ui, .swatch { transition: none; }
+    .glass-pill, button.glass, .chip, .seg button, .icon-btn, .panel-actions button, #show-ui, .swatch,
+    .action-btn, .context-btn { transition: none; }
     #panel.open { animation: none; }
   }
 </style>
@@ -363,7 +497,6 @@
   <video id="camera" autoplay playsinline muted></video>
   <div id="nebula"></div>
   <canvas id="canvas"></canvas>
-  <div id="vignette"></div>
 </div>
 
 <header id="title">
@@ -437,6 +570,15 @@
       </div>
       <p class="panel-note">Toque em “Ativar voz” e fale perto do telefone: os graves fazem a nuvem pulsar e expandir, os agudos fazem os grãos cintilarem.</p>
     </div>
+    <div class="group">
+      <span>Gravidade</span>
+      <div class="slider-row">
+        <label for="s-gravity">Força</label>
+        <input id="s-gravity" type="range" aria-label="Força da gravidade" min="0.3" max="2.5" step="0.05" />
+        <output id="o-gravity"></output>
+      </div>
+      <p class="panel-note">Toque em “Gravidade” e incline o celular: as partículas caem e escorrem como areia para o lado que você virar. Arraste o dedo pela pilha para mexer nela, e desligue para a nuvem se remontar.</p>
+    </div>
     <div class="panel-actions">
       <button id="btn-reset" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg>
@@ -455,23 +597,29 @@
     </div>
   </section>
 
-  <button id="voice-btn" class="glass" type="button" aria-pressed="false" aria-label="Ativar voz: as partículas reagem à sua fala">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg>
-    <span id="voice-label">Ativar voz</span>
-    <span class="meter" aria-hidden="true"><i style="--k:.45"></i><i style="--k:.8"></i><i style="--k:1"></i><i style="--k:.75"></i><i style="--k:.45"></i></span>
-  </button>
-
-  <div id="context"></div>
-
-  <nav id="bar" class="glass" aria-label="Modo">
-    <div class="seg" role="tablist">
-      <button type="button" data-mode="quick" class="on">Quick Start</button>
-      <button type="button" data-mode="photo">Foto</button>
-      <button type="button" data-mode="camera">Câmera</button>
+  <nav id="bar" class="glass" aria-label="Controles">
+    <div class="bar-row">
+      <div class="seg" role="tablist">
+        <button type="button" data-mode="quick" class="on">Quick Start</button>
+        <button type="button" data-mode="photo">Foto</button>
+        <button type="button" data-mode="camera">Câmera</button>
+      </div>
+      <button id="btn-panel" class="icon-btn" type="button" aria-label="Abrir ajustes do estúdio" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg>
+      </button>
     </div>
-    <button id="btn-panel" class="icon-btn" type="button" aria-label="Abrir ajustes do estúdio" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg>
+    <div id="context"></div>
+    <div id="action-row">
+    <button id="voice-btn" class="action-btn" type="button" aria-pressed="false" aria-label="Ativar voz: as partículas reagem à sua fala">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg>
+      <span id="voice-label">Ativar voz</span>
+      <span class="meter" aria-hidden="true"><i style="--k:.45"></i><i style="--k:.8"></i><i style="--k:1"></i><i style="--k:.75"></i><i style="--k:.45"></i></span>
     </button>
+    <button id="gravity-btn" class="action-btn" type="button" aria-pressed="false" aria-label="Gravidade: as partículas caem e escorrem com a inclinação do celular">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="3" r="1.3" fill="currentColor" stroke="none"/><circle cx="18" cy="4" r="1.1" fill="currentColor" stroke="none"/><path d="M12 8v9"/><path d="m7.5 13.5 4.5 4.5 4.5-4.5"/><path d="M4 21.5h16"/></svg>
+      <span id="gravity-label">Gravidade</span>
+    </button>
+    </div>
   </nav>
 </div>
 
@@ -516,7 +664,8 @@
     sep: 1,        // separação dos grãos (1 = padrão dos 80%)
     orbit: 0,      // 0 = nuvem solta (padrão) .. 1 = círculo orbital definido
     giro: 1,       // velocidade do giro
-    voiceSens: 1   // sensibilidade do microfone
+    voiceSens: 1,  // sensibilidade do microfone
+    gravityForce: 1 // força da gravidade (modo areia)
   };
   var W = 0, H = 0, DPR = 1;
 
@@ -681,10 +830,19 @@
         microF: 0.9 + Math.random() * 2.4,
         twinkle: 0.8 + Math.random() * 2.6,
         orbitR: 34 + depth * 78 + Math.random() * 26,
+        // gravidade/areia: onde o grão pousa na pilha, atrito e quique próprios
+        pileFrac: Math.random() < 0.04 ? 1 + Math.random() * 0.45 : Math.pow(Math.random(), 0.92),
+        spread: Math.random(), levelA: 0,        // lugar do grão ao longo do "chão" da pilha
+        mu: 0.2 + Math.random() * 0.26,          // atrito: segura até a inclinação vencer (avalanche)
+        bounce: 0.04 + Math.random() * 0.11,     // pouso macio, quase sem quique
+        dragK: 1.95 - depth * 0.95,              // cai como areia, não como neve
+        gravF: 0.82 + depth * 0.36,
         born: Math.random() * 0.9,   // nascimento suave escalonado
         life: 0
       };
       assignHome(p);
+      // pousa mais ou menos onde caiu: a pilha nasce espalhada, sem fervilhar
+      p.spread = Math.max(0.004, Math.min(0.996, 0.5 + p.hx * 1.6 + gauss() * 0.30));
       particles.push(p);
     }
   }
@@ -703,8 +861,11 @@
   /* ================= tamanho ================= */
   function resize() {
     DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth || document.documentElement.clientWidth || 390;
-    H = window.innerHeight || document.documentElement.clientHeight || 844;
+    // mede o palco como ele foi renderizado: o desenho vai de canto a canto,
+    // sem parede recuada nem faixa sobrando (notch, home indicator, toolbar)
+    var rect = stage.getBoundingClientRect();
+    W = Math.round(rect.width) || window.innerWidth;
+    H = Math.round(rect.height) || window.innerHeight;
     canvas.width = Math.round(W * DPR);
     canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -712,9 +873,8 @@
     ctx.fillRect(0, 0, W, H);
   }
   window.addEventListener("resize", resize);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", resize);
   window.addEventListener("orientationchange", function () { setTimeout(resize, 120); });
-  window.addEventListener("pageshow", resize);
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) resize(); });
 
   /* ================= interação ================= */
   var pointers = new Map();
@@ -847,6 +1007,168 @@
     else startVoice();
   });
 
+  /* ================= gravidade (giroscópio) ================= */
+  var gravityBtn = document.getElementById("gravity-btn");
+  var gravityLabel = document.getElementById("gravity-label");
+  var isIOSDevice = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var gravity = {
+    on: false, pending: false, amt: 0,       // amt: 0 = nuvem, 1 = areia (transição suave)
+    gx: 0, gy: 1, tx: 0, ty: 1,              // vetor da gravidade na tela (suavizado / alvo)
+    sensor: false, sensorMotion: false,      // já chegou dado real do sensor?
+    // O iOS reporta accelerationIncludingGravity com o SINAL OPOSTO ao do
+    // Android/especificação. Era esse o erro: a versão anterior usava a
+    // convenção do Android e, no iPhone, tudo caía para cima / lado errado.
+    motionSign: isIOSDevice ? -1 : 1,
+    orientX: 0, orientY: 0, orientAt: 0, calibVotes: 0
+  };
+
+  function clampGravityTarget() {
+    var m = Math.sqrt(gravity.tx * gravity.tx + gravity.ty * gravity.ty);
+    var max = 1.9; // sacudir/jogar o celular joga os grãos, mas sem explodir
+    if (m > max) { gravity.tx = gravity.tx / m * max; gravity.ty = gravity.ty / m * max; }
+    if (m < 0.035) { gravity.tx = 0; gravity.ty = 0; } // deitado: flutua, sem tremedeira
+  }
+  function screenAngle() {
+    // angle = quanto o aparelho girou ANTI-HORÁRIO a partir do natural
+    // (window.orientation do iOS segue a mesma convenção, com sinal).
+    if (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === "number") {
+      return window.screen.orientation.angle;
+    }
+    return typeof window.orientation === "number" ? window.orientation : 0;
+  }
+  // vetor no referencial do aparelho (x = direita, y = baixo da tela em retrato)
+  // -> vetor na tela atual, compensando paisagem / de cabeça para baixo
+  function toScreenGravity(gx, gy) {
+    var rad = -screenAngle() * Math.PI / 180;
+    var cos = Math.cos(rad), sin = Math.sin(rad);
+    gravity.tx = gx * cos - gy * sin;
+    gravity.ty = gx * sin + gy * cos;
+    clampGravityTarget();
+  }
+  /* Tabela de casos (validada em simulação antes de entregar):
+     iPhone em pé             a=(0,-9,81)       -> (0, +1)     cai p/ baixo
+     iPhone direita baixa 30° a=(+4,91,-8,50)   -> (+,5, +,87) direita e baixo
+     iPhone esquerda baixa30° a=(-4,91,-8,50)   -> (-,5, +,87) esquerda e baixo
+     iPhone deitado na mesa   a=(0,0)           -> (0, 0)      flutua
+     iPhone topo p/ longe 30° a=(0,-8,50)       -> (0, +,87)  cai mais fraco, nunca p/ cima
+     iPhone jogado p/ baixo   a=(0,-15,81)      -> (0, +1,61) grãos jogados p/ baixo
+     Android em pé            a=(0,+9,81)       -> (0, +1)     cai p/ baixo
+     Paisagem (angle 90/270)                    -> (0, +1)     baixo da tela */
+  window.addEventListener("devicemotion", function (e) {
+    if (!gravity.on) return;
+    var a = e.accelerationIncludingGravity;
+    if (!a || a.x === null || a.y === null) return;
+    gravity.sensor = true;
+    gravity.sensorMotion = true;
+    var gx = gravity.motionSign * (-a.x / 9.81);
+    var gy = gravity.motionSign * (a.y / 9.81);
+    // Autocalibração: o giroscópio (beta/gama) tem convenção única nos dois
+    // sistemas. Se, com o aparelho quase parado, o acelerômetro apontar
+    // contra ele várias vezes seguidas, o sinal estava trocado: inverte.
+    var aMag = Math.sqrt(a.x * a.x + a.y * a.y + (a.z || 0) * (a.z || 0));
+    var oMag = Math.sqrt(gravity.orientX * gravity.orientX + gravity.orientY * gravity.orientY);
+    var mMag = Math.sqrt(gx * gx + gy * gy);
+    if (performance.now() - gravity.orientAt < 600 && aMag > 8.2 && aMag < 11.4 && oMag > 0.45 && mMag > 0.45) {
+      var dot = (gx * gravity.orientX + gy * gravity.orientY) / (oMag * mMag);
+      if (dot < -0.6) {
+        if (++gravity.calibVotes >= 4) {
+          gravity.motionSign *= -1;
+          gravity.calibVotes = 0;
+          gx = -gx; gy = -gy;
+        }
+      } else if (dot > 0.6) {
+        gravity.calibVotes = 0;
+      }
+    }
+    toScreenGravity(gx, gy);
+  });
+  // orientação (beta/gama): vetor exato da gravidade no aparelho.
+  // Serve de referência p/ autocalibração e de reserva sem acelerômetro.
+  // (sin(gama) sozinho erra feio perto da vertical: gama salta p/ ~82°.)
+  window.addEventListener("deviceorientation", function (e) {
+    if (e.beta === null || e.gamma === null) return;
+    var beta = e.beta * Math.PI / 180, gamma = e.gamma * Math.PI / 180;
+    gravity.orientX = Math.cos(beta) * Math.sin(gamma);
+    gravity.orientY = Math.sin(beta);
+    gravity.orientAt = performance.now();
+    if (!gravity.on || gravity.sensorMotion) return;
+    gravity.sensor = true;
+    toScreenGravity(gravity.orientX, gravity.orientY);
+  });
+  // gancho invisível de verificação (sem UI): estado atual da gravidade
+  window.__quickStartGravity = function () {
+    return {
+      on: gravity.on, amt: gravity.amt, gx: gravity.gx, gy: gravity.gy,
+      tx: gravity.tx, ty: gravity.ty, sensor: gravity.sensor,
+      motionSign: gravity.motionSign, isIOS: isIOSDevice
+    };
+  };
+  // sem giroscópio (desktop / permissão negada): mouse ou dedo inclinam o mundo
+  window.addEventListener("pointermove", function (e) {
+    if (!gravity.on || gravity.sensor) return;
+    if (!stage.contains(e.target)) return;
+    if (e.pointerType !== "mouse" && !pointers.has(e.pointerId)) return;
+    gravity.tx = Math.max(-1.15, Math.min(1.15, (e.clientX / Math.max(W, 1) - 0.5) * 2.3));
+    gravity.ty = Math.max(-1.15, Math.min(1.15, (e.clientY / Math.max(H, 1) - 0.5) * 2.3));
+    clampGravityTarget();
+  });
+  window.addEventListener("keydown", function (e) {
+    if (!gravity.on || gravity.sensor) return;
+    var dirs = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    var d = dirs[e.key];
+    if (!d) return;
+    e.preventDefault();
+    gravity.tx = d[0]; gravity.ty = d[1];
+  });
+
+  function setGravityUi() {
+    gravityBtn.classList.toggle("on", gravity.on);
+    gravityBtn.setAttribute("aria-pressed", String(gravity.on));
+    gravityLabel.textContent = gravity.pending ? "Permissão…" : "Gravidade";
+  }
+  function enableGravity(message) {
+    gravity.pending = false;
+    gravity.on = true;
+    gravity.tx = 0; gravity.ty = 1; // cai para baixo na hora; o sensor assume em seguida
+    setGravityUi();
+    pokeUi();
+    toast(message);
+  }
+  function disableGravity() {
+    gravity.on = false;
+    setGravityUi();
+    pokeUi();
+    toast("Gravidade desligada. A nuvem está se remontando.");
+  }
+  gravityBtn.addEventListener("click", function () {
+    if (gravity.pending) return;
+    if (gravity.on) { disableGravity(); return; }
+    var motionReq = typeof DeviceMotionEvent !== "undefined" &&
+      typeof DeviceMotionEvent.requestPermission === "function";
+    var orientReq = typeof DeviceOrientationEvent !== "undefined" &&
+      typeof DeviceOrientationEvent.requestPermission === "function";
+    if (!motionReq && !orientReq) {
+      enableGravity("Gravidade ligada. Inclina o celular para um lado e para o outro — no computador, move o mouse.");
+      return;
+    }
+    // iPhone: a permissão de movimento só pode ser pedida a partir do toque
+    gravity.pending = true;
+    setGravityUi();
+    var asks = [];
+    if (motionReq) asks.push(DeviceMotionEvent.requestPermission().catch(function () { return "denied"; }));
+    if (orientReq) asks.push(DeviceOrientationEvent.requestPermission().catch(function () { return "denied"; }));
+    Promise.all(asks).then(function (results) {
+      if (results.indexOf("granted") !== -1) {
+        enableGravity("Gravidade ligada. Inclina o celular e vê as partículas escorrerem.");
+      } else {
+        enableGravity("Sem permissão de movimento por aqui — mesmo assim elas caem: arrasta o dedo para inclinar o mundo. Para usar o giroscópio, permita o acesso ao movimento nas configurações do navegador.");
+      }
+    }).catch(function () {
+      enableGravity("Não consegui pedir o giroscópio agora — mesmo assim elas caem: arrasta o dedo para inclinar o mundo.");
+    });
+  });
+
   /* ================= simulação ================= */
   var startTime = performance.now();
   var lastTime = startTime;
@@ -859,6 +1181,29 @@
     if (dt <= 0) return;
     var t = (now - startTime) / 1000;
     updateVoice(dt);
+    // gravidade: entra/sai suave (a nuvem desaba, depois se remonta voando)
+    var gTarget = gravity.on ? 1 : 0;
+    gravity.amt += (gTarget - gravity.amt) * (1 - Math.exp(-(gravity.on ? 2.6 : 1.9) * dt));
+    if (Math.abs(gTarget - gravity.amt) < 0.002) gravity.amt = gTarget;
+    var gAmt = gravity.amt;
+    var gSmooth = 1 - Math.exp(-15 * dt); // responde rápido à mão, sem ruído
+    gravity.gx += (gravity.tx - gravity.gx) * gSmooth;
+    gravity.gy += (gravity.ty - gravity.gy) * gSmooth;
+    var gMag = Math.sqrt(gravity.gx * gravity.gx + gravity.gy * gravity.gy);
+    var gUx = gMag > 0.001 ? gravity.gx / gMag : 0;
+    var gUy = gMag > 0.001 ? gravity.gy / gMag : 0;
+    var gAccel = 1080 * settings.gravityForce * gAmt;
+    // espessura da pilha: conserva a "área" de areia conforme o lado que ela ocupa
+    var floorLen = Math.abs(gUy) * W + Math.abs(gUx) * H;
+    var pileT = gMag < 0.05 ? 0
+      : Math.max(36, Math.min(205, settings.count * 10.6 / Math.max(floorLen, 1)))
+        * Math.min(1, gMag * 1.6) * Math.min(1, gAmt * 1.4);
+    // eixos da pilha: ao longo da gravidade (s) e ao longo do "chão" (u)
+    var tUx = -gUy, tUy = gUx;
+    var uVals = [0, W * tUx, H * tUy, W * tUx + H * tUy];
+    var sVals = [0, W * gUx, H * gUy, W * gUx + H * gUy];
+    var uMin = Math.min.apply(null, uVals), uMax = Math.max.apply(null, uVals);
+    var sMax = Math.max.apply(null, sVals);
     var energy = settings.speed * (1 + voice.level * 0.9);
     var simT = t * (0.55 + energy * 0.45);
 
@@ -884,7 +1229,10 @@
     if (mode === "quick") {
       ctx.globalCompositeOperation = "source-over";
       ctx.globalAlpha = 1;
-      ctx.fillStyle = light ? "#f7f7fa" : "rgba(0,0,0,0.34)";
+      // na areia, rastro sutil atrás dos grãos que caem (some ao remontar)
+      ctx.fillStyle = light
+        ? "rgba(247,247,250," + (1 - gAmt * 0.4).toFixed(3) + ")"
+        : "rgba(0,0,0,0.34)";
       ctx.fillRect(0, 0, W, H);
     } else {
       ctx.clearRect(0, 0, W, H);
@@ -896,12 +1244,30 @@
     var sizeMul = settings.size * (0.72 + settings.glow * 0.42) * (light ? 0.6 : 1) * grainScale
       * (1 + voice.high * 0.35 + voice.level * 0.15);
     var alphaMul = (0.45 + settings.glow * 0.55) * (1 + voice.level * 0.5);
-    var springK = (3.1 + energy * 1.5) * (1 + orbitAmt * 0.9);
-    var damp = Math.exp(-(2.15 + energy * 0.4) * dt);
+    var springK = (3.1 + energy * 1.5) * (1 + orbitAmt * 0.9) * Math.pow(1 - gAmt, 1.6);
+    var dampCoeffBase = 2.15 + energy * 0.4;
     var influenceR = Math.max(150, base * 0.34);
 
     // ondulações de tap ativas
     ripples = ripples.filter(function (r) { return now - r.t0 < 1400; });
+
+    // atrito da pilha: segura até a inclinação vencer, depois escorrega
+    // (avalanche). Nunca congela de vez: sob pressão, o grão rasteja devagar.
+    function applyFriction(p, xWall, aNormal, gTangential) {
+      if (aNormal <= 0) return;
+      var vt = xWall ? p.vy : p.vx;
+      var hold = p.mu * 1.35 * aNormal; // força tangencial que a pilha aguenta
+      if (Math.abs(gTangential) <= hold) {
+        // assentado: amortece forte até parar, sem tremedeira nem salto
+        vt *= Math.exp(-5.5 * dt);
+        if (Math.abs(vt) < 1.6) vt = 0;
+      } else {
+        // venceu o ângulo de repouso: escorrega, com atrito dinâmico macio
+        vt -= Math.sign(vt || gTangential) *
+          Math.min(Math.abs(vt), p.mu * 0.55 * aNormal * dt);
+      }
+      if (xWall) p.vy = vt; else p.vx = vt;
+    }
 
     for (var i = 0; i < count; i++) {
       var p = particles[i];
@@ -967,19 +1333,64 @@
       var dxC = p.x - cx, dyC = p.y - cy;
       var dC = Math.sqrt(dxC * dxC + dyC * dyC) + 0.001;
       if (shape !== "chuva") {
-        // corrente interna em vórtice, mais forte no miolo
-        var swirl = 10 * energy * settings.giro * Math.exp(-dC / (base * 0.5));
+        // corrente interna em vórtice, mais forte no miolo (some quando vira areia)
+        var swirl = 10 * energy * settings.giro * (1 - gAmt) * Math.exp(-dC / (base * 0.5));
         p.vx += (-dyC / dC) * swirl * dt;
         p.vy += (dxC / dC) * swirl * dt;
       }
-      if (voice.level > 0.02 && shape !== "chuva") {
-        // falar alto empurra os grãos pra fora, como uma explosão suave
-        var vpush = voice.level * 60 * Math.exp(-dC / (base * 0.55));
-        p.vx += (dxC / dC) * vpush * dt;
-        p.vy += (dyC / dC) * vpush * dt;
+      // gravidade: cai na direção da inclinação, cada grão com seu peso
+      var gAx = gravity.gx * gAccel * p.gravF;
+      var gAy = gravity.gy * gAccel * p.gravF;
+      if (gAmt > 0.001) {
+        p.vx += gAx * dt;
+        p.vy += gAy * dt;
       }
-      p.vx += Math.sin(p.y * 0.012 + simT * 0.8 + p.phase1) * 4.6 * energy * dt;
-      p.vy += Math.cos(p.x * 0.012 - simT * 0.7 + p.phase2) * 4.6 * energy * dt;
+      // nivelamento da pilha: pressão dos grãos espalha a areia ao longo do
+      // "chão" (sem isso, virar de lado congelava tudo num canto só)
+      p.levelA = 0;
+      p.pileFactor = 0;
+      if (gAmt > 0.03 && gMag > 0.25) {
+        var sCoord = p.x * gUx + p.y * gUy;
+        var sRest = sMax - 1.2 - p.pileFrac * pileT;
+        var pileFactor = Math.max(0, Math.min(1, (sCoord - (sRest - 80)) / 80));
+        p.pileFactor = pileFactor;
+        if (pileFactor > 0) {
+          var uCoord = p.x * tUx + p.y * tUy;
+          var du = (uMin + p.spread * (uMax - uMin)) - uCoord;
+          if (Math.abs(du) > 10) {
+            // pressão suave dos grãos: escorre como areia fina de ampulheta,
+            // inclusive até os cantos (sem triângulo vazio nas pontas)
+            p.levelA = Math.max(-440, Math.min(440, du * 2.2)) * pileFactor * gAmt;
+            p.vx += tUx * p.levelA * dt;
+            p.vy += tUy * p.levelA * dt;
+          }
+          // dentro da pilha o movimento é viscoso: sem fervilhar nem oscilar
+          var vtPile = p.vx * tUx + p.vy * tUy;
+          var vtDamp = vtPile * (1 - Math.exp(-3.4 * pileFactor * gAmt * dt));
+          p.vx -= tUx * vtDamp;
+          p.vy -= tUy * vtDamp;
+        }
+      }
+      if (voice.level > 0.02) {
+        if (shape !== "chuva" && gAmt < 0.99) {
+          // falar alto empurra os grãos pra fora, como uma explosão suave
+          var vpush = voice.level * 60 * (1 - gAmt) * Math.exp(-dC / (base * 0.55));
+          p.vx += (dxC / dC) * vpush * dt;
+          p.vy += (dyC / dC) * vpush * dt;
+        }
+        if (gAmt > 0.01) {
+          // na areia, a voz faz os grãos pularem contra a gravidade, como num alto-falante
+          var upX = gMag > 0.2 ? -gUx : 0;
+          var upY = gMag > 0.2 ? -gUy : -1;
+          var hop = (voice.level * 130 + voice.bass * 300) * gAmt
+            * (0.55 + p.depth * 0.6) * (0.65 + 0.35 * Math.sin(now * 0.02 + p.phase1 * 9));
+          p.vx += upX * hop * dt;
+          p.vy += upY * hop * dt;
+        }
+      }
+      var turb = 4.6 * energy * (1 - gAmt * 0.94); // areia assentada não treme
+      p.vx += Math.sin(p.y * 0.012 + simT * 0.8 + p.phase1) * turb * dt;
+      p.vy += Math.cos(p.x * 0.012 - simT * 0.7 + p.phase2) * turb * dt;
 
       // dedo(s)
       pointers.forEach(function (ptr) {
@@ -990,7 +1401,14 @@
         fall = fall * fall * (3 - 2 * fall); // smoothstep
         var ux = dx / d, uy = dy / d;
         var ptrSpeed = Math.sqrt(ptr.vx * ptr.vx + ptr.vy * ptr.vy);
-        if (fingerMode === "atrair") {
+        if (gAmt > 0.45) {
+          // na areia o dedo abre caminho: empurra os grãos e arrasta a pilha
+          var plow = 980 * fall * (1 - d / influenceR) * gAmt;
+          p.vx -= ux * plow * dt;
+          p.vy -= uy * plow * dt;
+          p.vx += ptr.vx * 2.6 * fall * gAmt;
+          p.vy += ptr.vy * 2.6 * fall * gAmt;
+        } else if (fingerMode === "atrair") {
           // puxa para uma órbita ao redor do dedo (segurar = densifica em volta)
           var radial = (d - p.orbitR) * 2.6 * fall;
           p.vx += ux * radial * dt;
@@ -1031,23 +1449,70 @@
         }
       }
 
-      p.vx *= damp; p.vy *= damp;
+      var dampP = Math.exp(-(dampCoeffBase * (1 - gAmt) + p.dragK * gAmt) * dt);
+      p.vx *= dampP; p.vy *= dampP;
+      var sp2 = p.vx * p.vx + p.vy * p.vy;
+      if (sp2 > 950 * 950) {
+        var spScale = 950 / Math.sqrt(sp2);
+        p.vx *= spScale; p.vy *= spScale;
+      }
       p.x += p.vx * dt;
       p.y += p.vy * dt;
+
+      // paredes da tela + pilha: cada grão pousa na sua altura dentro da areia
+      if (gAmt > 0.03) {
+        var margin = 1.2; // grão pousa encostado na borda real da tela
+        var insetL = gUx < 0 ? p.pileFrac * pileT * -gUx : 0;
+        var insetR = gUx > 0 ? p.pileFrac * pileT * gUx : 0;
+        var insetT = gUy < 0 ? p.pileFrac * pileT * -gUy : 0;
+        var insetB = gUy > 0 ? p.pileFrac * pileT * gUy : 0;
+        if (p.x < margin + insetL) {
+          p.x = margin + insetL;
+          if (p.vx < 0) p.vx = p.vx < -175 ? -p.vx * p.bounce : 0;
+          applyFriction(p, true, Math.max(0, -gAx), gAy + tUy * p.levelA);
+        } else if (p.x > W - margin - insetR) {
+          p.x = W - margin - insetR;
+          if (p.vx > 0) p.vx = p.vx > 175 ? -p.vx * p.bounce : 0;
+          applyFriction(p, true, Math.max(0, gAx), gAy + tUy * p.levelA);
+        }
+        if (p.y < margin + insetT) {
+          p.y = margin + insetT;
+          if (p.vy < 0) p.vy = p.vy < -175 ? -p.vy * p.bounce : 0;
+          applyFriction(p, false, Math.max(0, -gAy), gAx + tUx * p.levelA);
+        } else if (p.y > H - margin - insetB) {
+          p.y = H - margin - insetB;
+          if (p.vy > 0) p.vy = p.vy > 175 ? -p.vy * p.bounce : 0;
+          applyFriction(p, false, Math.max(0, gAy), gAx + tUx * p.levelA);
+        }
+      }
 
       // desenho: cintilação viva; frente/centro azul profundo, fundo/borda mais claro
       var twRaw = Math.sin(simT * p.twinkle * 2.1 * (1 + voice.high * 1.6) + p.phase1 * 3);
       var tw = p.sparkle
         ? 0.35 + 0.65 * Math.pow(0.5 + 0.5 * twRaw, 2.2)   // pisca forte, tipo faísca
         : 0.62 + 0.38 * twRaw;
+      // areia de vidro: fundo da pilha azul profundo e quieto, superfície
+      // clarinha com brilho especular ocasional (pileFrac 0 = fundo, 1 = topo)
+      var surf = Math.max(0, Math.min(1, p.pileFrac));
+      if (gAmt > 0.01) {
+        var calm = gAmt * (1 - surf * 0.75); // só a superfície cintila
+        tw = tw + (0.88 - tw) * calm * 0.8;
+      }
       var alpha = light
-        ? Math.min(1, (0.34 + p.front * 0.6) * (0.68 + tw * 0.42) * (0.6 + settings.glow * 0.4) * (1 + voice.level * 0.35)) * p.life
-        : Math.min(1, (0.14 + p.front * 0.62 + p.depth * 0.24) * tw * alphaMul) * p.life;
+        ? Math.min(1, (0.34 + p.front * 0.6) * (0.68 + tw * 0.42) * (0.6 + settings.glow * 0.4) * (1 + voice.level * 0.35) * (1 + gAmt * (0.18 + (1 - surf) * 0.3))) * p.life
+        : Math.min(1, (0.14 + p.front * 0.62 + p.depth * 0.24) * tw * alphaMul * (1 + gAmt * 0.2)) * p.life;
       if (alpha <= 0.004) continue;
-      var s = p.size * sizeMul * p.persp * (0.7 + p.front * 0.48) * (0.86 + tw * 0.26);
+      var s = p.size * sizeMul * p.persp * (0.7 + p.front * 0.48) * (0.86 + tw * 0.26)
+        * (1 + gAmt * (0.1 + surf * 0.16)); // grão de areia um tiquinho maior
       // cor pela posição na esfera: miolo/frente profundo, borda/fundo claro vivo
       var effT = p.colorT * 0.6 + (1 - p.front) * 0.24 + Math.min(1.15, p.hr) * 0.15;
       if (p.sparkle) effT += tw * 0.22; // no pico da cintilação, quase branco-azulado
+      if (gAmt > 0.01) {
+        // profundidade na pilha vira gradiente de cor, com variação própria
+        var sandT = 0.04 + Math.pow(surf, 1.35) * 0.66 + p.colorT * 0.16
+          + (p.sparkle ? tw * 0.2 * surf : 0);
+        effT = effT + (sandT - effT) * gAmt;
+      }
       effT = Math.max(0, Math.min(0.999, effT));
       var spr = sprites[Math.floor(effT * SPRITES)];
       ctx.globalAlpha = alpha;
@@ -1088,7 +1553,7 @@
   }
   function contextButton(label, fn) {
     var b = document.createElement("button");
-    b.type = "button"; b.className = "glass"; b.textContent = label;
+    b.type = "button"; b.className = "context-btn"; b.textContent = label;
     b.addEventListener("click", fn);
     return b;
   }
@@ -1097,6 +1562,9 @@
     photoEl.style.display = mode === "photo" ? "block" : "none";
     cameraEl.style.display = mode === "camera" ? "block" : "none";
     document.body.classList.toggle("light", isLight());
+    document.documentElement.style.backgroundColor = bgFill();
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute("content", bgFill());
     buildSprites();
     nebulaEl.style.opacity = mode === "quick" ? "" : "0.35";
     if (mode === "quick") { ctx.fillStyle = bgFill(); ctx.fillRect(0, 0, W, H); }
@@ -1266,6 +1734,7 @@
   bindSlider("s-speed", "o-speed", "speed", fmtX);
   bindSlider("s-glow", "o-glow", "glow", fmtX);
   bindSlider("s-voice", "o-voice", "voiceSens", fmtX);
+  bindSlider("s-gravity", "o-gravity", "gravityForce", fmtX);
 
   /* voltar ao ponto bom (os 80%) de uma vez */
   function refreshChips(id, value) {
@@ -1288,6 +1757,8 @@
       sw.classList.toggle("on", sw.dataset.key === colorKey);
     });
     stopCamera();
+    gravity.on = false;
+    setGravityUi();
     mode = "quick";
     applyModeVisuals();
     toast("De volta ao Quick Start original.");
@@ -1406,7 +1877,7 @@
   /* ================= mostrar / esconder controles ================= */
   var hideTimer = null, showTimer = null;
   function hideUi() {
-    if (panelEl.classList.contains("open") || voice.active) { pokeUi(); return; }
+    if (panelEl.classList.contains("open") || voice.active || gravity.on) { pokeUi(); return; }
     uiEl.classList.add("hidden");
     clearTimeout(showTimer);
     showTimer = setTimeout(function () {
@@ -1439,7 +1910,120 @@
   scatterToHomes(true);
   applyModeVisuals();
   pokeUi();
-  frame(performance.now()); // primeiro frame já pintado, mesmo se o rAF atrasar no webview
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* Refração do Liquid Glass translúcido.
+   Cada cápsula de vidro ganha um anel (.refract-ring) que copia o canvas
+   das partículas logo atrás dela, comprimindo uma faixa um pouco maior
+   que a cápsula para dentro do chanfro: o que está logo fora do vidro
+   aparece entortado para dentro da borda, como na barra do iPhone, e o
+   centro continua nítido através do vidro quase sem preenchimento.
+   Funciona no Safari/WebKit do iPhone (sem filtro SVG em backdrop). */
+(function () {
+  "use strict";
+  var main = document.getElementById("canvas");
+  if (!main) return;
+  var panel = document.getElementById("panel");
+  var ui = document.getElementById("ui");
+  var toastEl = document.getElementById("toast");
+  var showUi = document.getElementById("show-ui");
+  var contextEl = document.getElementById("context");
+
+  /* quanto do fundo de fora é puxado para dentro do chanfro, por tipo */
+  function marginsFor(el, w, h) {
+    if (el.id === "bar") return [Math.min(30, w * 0.055), Math.min(20, h * 0.17)];
+    if (el.id === "toast") return [Math.min(22, w * 0.06), Math.min(12, h * 0.24)];
+    if (el.id === "show-ui" || el.classList.contains("icon-btn")) return [8, 8];
+    if (el.classList.contains("glass-pill")) return [Math.min(16, w * 0.09), Math.min(10, h * 0.22)];
+    if (el.classList.contains("chip")) return [Math.min(14, w * 0.10), Math.min(9, h * 0.22)];
+    return [Math.min(18, w * 0.09), Math.min(11, h * 0.22)]; /* botões de ação/contexto/painel */
+  }
+
+  var rings = [];
+  function attach(el) {
+    if (!el || el.querySelector(":scope > .refract-ring")) return;
+    var c = document.createElement("canvas");
+    c.className = "refract-ring";
+    c.setAttribute("aria-hidden", "true");
+    el.insertBefore(c, el.firstChild);
+    rings.push({ el: el, canvas: c, ctx: c.getContext("2d"), w: 0, h: 0 });
+  }
+  function scan() {
+    attach(document.getElementById("bar"));
+    attach(toastEl);
+    attach(showUi);
+    var sel = ".action-btn, .icon-btn, .context-btn, .chip, .panel-actions button, .glass-pill";
+    var found = document.querySelectorAll(sel);
+    for (var i = 0; i < found.length; i++) attach(found[i]);
+  }
+  scan();
+  /* chips, cápsulas e botões de contexto nascem depois: observa e anexa */
+  if (window.MutationObserver) {
+    var scanTimer = null;
+    new MutationObserver(function () {
+      if (scanTimer) return;
+      scanTimer = setTimeout(function () { scanTimer = null; scan(); }, 250);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  function visible(r) {
+    var el = r.el;
+    if (el === toastEl) return toastEl.classList.contains("show");
+    if (el === showUi) return showUi.classList.contains("show");
+    if (panel && panel.contains(el)) return panel.classList.contains("open");
+    if (contextEl && contextEl.contains(el)) return contextEl.classList.contains("show");
+    if (ui && ui.contains(el)) return !ui.classList.contains("hidden");
+    return true;
+  }
+
+  var frame = 0;
+  function draw() {
+    requestAnimationFrame(draw);
+    frame++;
+    if (frame % 2) return; /* 30fps basta: o anel acompanha os grãos sem pesar */
+    if (!main.width || !main.height) return;
+    var mainRect = main.getBoundingClientRect();
+    if (!mainRect.width || !mainRect.height) return;
+    var sx = main.width / mainRect.width;
+    var sy = main.height / mainRect.height;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (var i = 0; i < rings.length; i++) {
+      var r = rings[i];
+      if (!document.contains(r.el)) continue;
+      if (!visible(r)) continue;
+      var rect = r.el.getBoundingClientRect();
+      var w = rect.width, h = rect.height;
+      if (w < 8 || h < 8) continue;
+      if (rect.bottom < 0 || rect.top > window.innerHeight) continue;
+      var bw = Math.round(w * dpr), bh = Math.round(h * dpr);
+      if (r.canvas.width !== bw || r.canvas.height !== bh) {
+        r.canvas.width = bw;
+        r.canvas.height = bh;
+      }
+      var m = marginsFor(r.el, w, h);
+      /* fonte um pouco maior que a cápsula, comprimida para dentro dela:
+         a borda mostra o fundo de fora entortado, o centro a máscara apaga */
+      var srcX = (rect.left - m[0] - mainRect.left) * sx;
+      var srcY = (rect.top - m[1] - mainRect.top) * sy;
+      var srcW = (w + m[0] * 2) * sx;
+      var srcH = (h + m[1] * 2) * sy;
+      /* encosta nas bordas da tela esticando o pixel da ponta, sem buraco */
+      if (srcX < 0) { srcW += srcX; srcX = 0; }
+      if (srcY < 0) { srcH += srcY; srcY = 0; }
+      if (srcX + srcW > main.width) srcW = main.width - srcX;
+      if (srcY + srcH > main.height) srcH = main.height - srcY;
+      if (srcW <= 2 || srcH <= 2) continue;
+      var g = r.ctx;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.clearRect(0, 0, w, h);
+      try {
+        g.drawImage(main, srcX, srcY, srcW, srcH, 0, 0, w, h);
+      } catch (e) { /* canvas ainda sem tamanho: próximo quadro tenta de novo */ }
+    }
+  }
+  requestAnimationFrame(draw);
 })();
 </script>
 <script>
